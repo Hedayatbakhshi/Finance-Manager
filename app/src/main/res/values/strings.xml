@@ -677,4 +677,39 @@
     <string name="household_receipt_invalid">Could not attach that receipt</string>
     <string name="household_make_recurring">Add to recurring</string>
 
+    <!-- First-run introduction -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_title_1">All your money, one place</string>
+    <string name="onboarding_body_1">Track cash, bank, savings and credit accounts, and see your real balance at a glance.</string>
+    <string name="onboarding_title_2">Budgets and goals that work offline</string>
+    <string name="onboarding_body_2">Set spending limits by category, save toward goals, and let recurring bills record themselves.</string>
+    <string name="onboarding_title_3">Private by design</string>
+    <string name="onboarding_body_3">Your data never leaves your phone — no account, no cloud, no tracking.</string>
+    <string name="onboarding_language_title">Choose your language</string>
+    <string name="onboarding_language_body">You can change this later in Settings. “Follow system” uses your device language.</string>
+
+    <!-- First-run guided tour -->
+    <string name="tutorial_step">%1$d of %2$d</string>
+    <string name="tutorial_skip">Skip tour</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_done">Got it</string>
+    <string name="tutorial_balance_title">Your money at a glance</string>
+    <string name="tutorial_balance_body">This is the total balance across all of your accounts. Everything below shows where your money goes.</string>
+    <string name="tutorial_transaction_title">What is a transaction?</string>
+    <string name="tutorial_transaction_body">A transaction is money moving in or out — income, an expense, or a transfer between accounts. Open Transactions to see every one.</string>
+    <string name="tutorial_add_transaction_title">Add your first transaction</string>
+    <string name="tutorial_add_transaction_body">Tap this button to record income, an expense, or a transfer. It only takes a few seconds.</string>
+    <string name="tutorial_budget_title">What is a budget?</string>
+    <string name="tutorial_budget_body">A budget is a spending limit you set for a category. It shows how much you can still spend before the period ends.</string>
+    <string name="tutorial_create_budget_title">Create a budget</string>
+    <string name="tutorial_create_budget_body">Use this button to pick a category, set an amount and a period, then watch your progress here.</string>
+    <string name="tutorial_reports_title">See the bigger picture</string>
+    <string name="tutorial_reports_body">Reports turn your transactions into charts, so you can spot where your money goes over time.</string>
+    <string name="tutorial_more_title">Everything else lives here</string>
+    <string name="tutorial_more_body">Accounts, categories, recurring bills, savings goals, backup and settings are all under More.</string>
+    <string name="tutorial_ready_title">You’re all set</string>
+    <string name="tutorial_ready_body">Add your first transaction, set a budget, and explore the rest whenever you like.</string>
+
 </resources>

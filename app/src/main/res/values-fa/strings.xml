@@ -677,4 +677,39 @@
     <string name="household_receipt_invalid">پیوست رسید امکانپذیر نشد</string>
     <string name="household_make_recurring">افزودن به تکرارشوندهها</string>
 
+    <!-- First-run introduction -->
+    <string name="onboarding_skip">رد کردن</string>
+    <string name="onboarding_next">بعدی</string>
+    <string name="onboarding_start">شروع کنید</string>
+    <string name="onboarding_title_1">همه دارایی شما، یک‌جا</string>
+    <string name="onboarding_body_1">حساب‌های نقدی، بانکی، پس‌انداز و اعتباری را ثبت کنید و موجودی واقعی را در یک نگاه ببینید.</string>
+    <string name="onboarding_title_2">بودجه و هدف، حتی بدون اینترنت</string>
+    <string name="onboarding_body_2">برای هر دسته بودجه بگذارید، هدف پس‌انداز بسازید و قبض‌های تکرارشونده را خودکار ثبت کنید.</string>
+    <string name="onboarding_title_3">حریم خصوصی، از پایه</string>
+    <string name="onboarding_body_3">اطلاعات شما هرگز از گوشی خارج نمی‌شود؛ بدون حساب، بدون فضای ابری و بدون ردیابی.</string>
+    <string name="onboarding_language_title">زبان خود را انتخاب کنید</string>
+    <string name="onboarding_language_body">می‌توانید بعداً آن را در تنظیمات تغییر دهید. گزینه «طبق زبان دستگاه» از زبان گوشی شما پیروی می‌کند.</string>
+
+    <!-- First-run guided tour -->
+    <string name="tutorial_step">%1$d از %2$d</string>
+    <string name="tutorial_skip">رد کردن تور</string>
+    <string name="tutorial_next">بعدی</string>
+    <string name="tutorial_done">متوجه شدم</string>
+    <string name="tutorial_balance_title">دارایی شما در یک نگاه</string>
+    <string name="tutorial_balance_body">این موجودی کل حساب‌های شماست. قسمت‌های پایین نشان می‌دهند پولتان کجا هزینه می‌شود.</string>
+    <string name="tutorial_transaction_title">تراکنش چیست؟</string>
+    <string name="tutorial_transaction_body">هر پولی که وارد یا خارج می‌شود، یک تراکنش است: درآمد، هزینه یا انتقال بین حساب‌ها. در اینجا می‌توانید همه را ببینید.</string>
+    <string name="tutorial_add_transaction_title">اولین تراکنش خود را ثبت کنید</string>
+    <string name="tutorial_add_transaction_body">با این دکمه درآمد، هزینه یا انتقال را ثبت می‌کنید. فقط چند ثانیه طول می‌کشد.</string>
+    <string name="tutorial_budget_title">بودجه چیست؟</string>
+    <string name="tutorial_budget_body">بودجه سقف هزینه‌ای است که برای یک دسته تعیین می‌کنید. نشان می‌دهد تا پایان دوره چقدر می‌توانید خرج کنید.</string>
+    <string name="tutorial_create_budget_title">بودجه بسازید</string>
+    <string name="tutorial_create_budget_body">با این دکمه دسته، مبلغ و دوره بودجه را مشخص کنید، سپس پیشرفت خود را در اینجا ببینید.</string>
+    <string name="tutorial_reports_title">تصویر کاملتر را ببینید</string>
+    <string name="tutorial_reports_body">گزارشها تراکنش‌های شما را به نمودار تبدیل می‌کنند تا ببینید پولتان در طول زمان کجا می‌رود.</string>
+    <string name="tutorial_more_title">سایر امکانات در اینجا هستند</string>
+    <string name="tutorial_more_body">حسابها، دستهها، قبضهای تکرارشونده، اهداف پسانداز، پشتیبان گیری و تنظیمات در بخش «بیشتر» قرار دارند.</string>
+    <string name="tutorial_ready_title">همه چیز آماده است</string>
+    <string name="tutorial_ready_body">اولین تراکنش خود را اضافه کنید، بودجه بگذارید و هر وقت خواستید بقیه قسمت‌ها را کاوش کنید.</string>
+
 </resources>

@@ -50,6 +50,9 @@ public class SettingsRepository {
     private static final String KEY_NOTIF_SAVINGS = "notif_savings";
     private static final String KEY_NOTIF_MONTHLY = "notif_monthly";
     private static final String KEY_SEEDED = "seeded_v1";
+    private static final String KEY_ONBOARDING_DONE = "onboarding_done";
+    private static final String KEY_LANGUAGE_CHOSEN = "language_chosen";
+    private static final String KEY_TUTORIAL_DONE = "tutorial_done";
     private static final String KEY_PREFIX_FLAG = "flag_";
 
     public static final int THEME_SYSTEM = 0;
@@ -166,6 +169,33 @@ public class SettingsRepository {
 
     public void markSeeded() {
         prefs.edit().putBoolean(KEY_SEEDED, true).apply();
+    }
+
+    /** True once the first-run introduction has been completed or skipped. */
+    public boolean isOnboardingDone() {
+        return prefs.getBoolean(KEY_ONBOARDING_DONE, false);
+    }
+
+    public void markOnboardingDone() {
+        prefs.edit().putBoolean(KEY_ONBOARDING_DONE, true).apply();
+    }
+
+    /** True once the first-run language question has been answered. */
+    public boolean isLanguageChosen() {
+        return prefs.getBoolean(KEY_LANGUAGE_CHOSEN, false);
+    }
+
+    public void markLanguageChosen() {
+        prefs.edit().putBoolean(KEY_LANGUAGE_CHOSEN, true).apply();
+    }
+
+    /** True once the guided tour on the main screen was finished or skipped. */
+    public boolean isTutorialDone() {
+        return prefs.getBoolean(KEY_TUTORIAL_DONE, false);
+    }
+
+    public void markTutorialDone() {
+        prefs.edit().putBoolean(KEY_TUTORIAL_DONE, true).apply();
     }
 
     // ------------------------------------------------------------------

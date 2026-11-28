@@ -24,9 +24,11 @@ import com.financemanager.app.FinanceManagerApp;
 import com.financemanager.app.R;
 import com.financemanager.app.databinding.ActivityMainBinding;
 import com.financemanager.app.di.AppContainer;
+import com.financemanager.app.security.SettingsRepository;
 import com.financemanager.app.ui.common.BottomNavDock;
 import com.financemanager.app.ui.common.SwipeNavigationLayout;
 import com.financemanager.app.ui.lock.LockActivity;
+import com.financemanager.app.ui.tutorial.TutorialOverlay;
 import com.financemanager.app.utils.LanguageHelper;
 import com.financemanager.app.utils.ThemeHelper;
 import com.financemanager.app.workers.WorkScheduler;
@@ -43,6 +45,7 @@ public class MainActivity extends AppCompatActivity {
     private NavController navController;
     private boolean lockRequested;
     private long lastSwipeAt;
+    private TutorialOverlay tutorial;
 
     private final ActivityResultLauncher<Intent> lockLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -213,6 +216,26 @@ public class MainActivity extends AppCompatActivity {
 
     private void revealContent() {
         binding.getRoot().setVisibility(View.VISIBLE);
+        maybeStartTutorial();
+    }
+
+    /** Show the one-time guided tour once the app is unlocked and laid out. */
+    private void maybeStartTutorial() {
+        SettingsRepository settings = container.settings();
+        if (tutorial != null || !settings.isOnboardingDone() || settings.isTutorialDone()) {
+            return;
+        }
+        binding.getRoot().post(() -> {
+            if (isFinishing() || isDestroyed() || tutorial != null
+                    || binding.getRoot().getVisibility() != View.VISIBLE) {
+                return;
+            }
+            tutorial = new TutorialOverlay(this, binding.getRoot(), () -> {
+                settings.markTutorialDone();
+                tutorial = null;
+            });
+            tutorial.show();
+        });
     }
 
     private void applyScreenshotPolicy() {
@@ -226,6 +249,11 @@ public class MainActivity extends AppCompatActivity {
     /** Switches to one of the five bottom navigation destinations. */
     public void navigateTopLevel(int destinationId) {
         binding.bottomNavigation.setSelectedItemId(destinationId);
+    }
+
+    /** Currently selected top-level destination, used to restore state after the tour. */
+    public int getSelectedTopLevelId() {
+        return binding.bottomNavigation.getSelectedItemId();
     }
 
     @Override
