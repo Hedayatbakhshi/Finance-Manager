@@ -737,4 +737,19 @@
     <string name="tutorial_profile_title">برنامه را شخصی کنید</string>
     <string name="tutorial_profile_body">برای تنظیم نام و عکس خود وارد نمایه شوید. عکس شما فقط در همین دستگاه ذخیره می‌شود.</string>
 
+
+    <!-- Settings tour steps -->
+    <string name="tutorial_settings_photo_title">عکس نمایه شما اینجاست</string>
+    <string name="tutorial_settings_photo_body">عکس نمایه خود را اینجا تغییر یا حذف می کنید. فقط در همین دستگاه ذخیره می شود.</string>
+    <string name="tutorial_settings_language_title">زبان در هر زمان</string>
+    <string name="tutorial_settings_language_body">هر وقت خواستید زبان را در اینجا بین انگلیسی و فارسی تغییر دهید.</string>
+    <string name="tutorial_settings_theme_title">ظاهر دلخواه شما</string>
+    <string name="tutorial_settings_theme_body">روشن، تیره یا طبق سیستم را انتخاب کنید و رنگ دلخواه خود را بگیرید.</string>
+    <string name="tutorial_settings_lock_title">حفظ حریم خصوصی</string>
+    <string name="tutorial_settings_lock_body">قفل برنامه را روشن کنید تا هنگام باز شدن، کد یا اثر انگشت لازم باشد.</string>
+    <string name="tutorial_settings_alerts_title">هیچ حدی را از دست ندهید</string>
+    <string name="tutorial_settings_alerts_body">یادآوری ها را روشن کنید تا پایان بودجه یا پرداخت های تکراری را به شما یادآوری کند.</string>
+    <string name="tutorial_settings_backup_title">پشتیبان گیری و بازیابی</string>
+    <string name="tutorial_settings_backup_body">داده های خود را اینجا صادر یا وارد کنید. اطلاعات شما در دستگاهتان می ماند.</string>
+
 </resources>

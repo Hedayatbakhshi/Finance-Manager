@@ -737,4 +737,19 @@
     <string name="tutorial_profile_title">Make it yours</string>
     <string name="tutorial_profile_body">Open your profile to set your name and photo. Your picture stays on this device.</string>
 
+
+    <!-- Settings tour steps -->
+    <string name="tutorial_settings_photo_title">Your photo lives here</string>
+    <string name="tutorial_settings_photo_body">Change or remove your profile picture here. It is stored only on this device.</string>
+    <string name="tutorial_settings_language_title">Language anytime</string>
+    <string name="tutorial_settings_language_body">Switch between English and Persian here whenever you like.</string>
+    <string name="tutorial_settings_theme_title">Make it look yours</string>
+    <string name="tutorial_settings_theme_body">Choose light, dark, or follow your system, and pick an accent color you like.</string>
+    <string name="tutorial_settings_lock_title">Keep your data private</string>
+    <string name="tutorial_settings_lock_body">Turn on the app lock to require a PIN or biometrics when the app opens.</string>
+    <string name="tutorial_settings_alerts_title">Never miss a limit</string>
+    <string name="tutorial_settings_alerts_body">Turn on reminders to hear about budgets finishing or recurring payments coming up.</string>
+    <string name="tutorial_settings_backup_title">Backup and restore</string>
+    <string name="tutorial_settings_backup_body">Export or import your data here. Your records stay on your device.</string>
+
 </resources>

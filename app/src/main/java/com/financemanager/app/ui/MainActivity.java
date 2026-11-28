@@ -267,6 +267,20 @@ public class MainActivity extends AppCompatActivity {
         return binding.bottomNavigation.getSelectedItemId();
     }
 
+    /** Opens a non-top-level destination (e.g. Settings) during the tour. */
+    public void navigate(int destinationId) {
+        if (navController != null) {
+            navController.navigate(destinationId);
+        }
+    }
+
+    /** Returns to the start destination after the tour, clearing its back stack. */
+    public void resetNavigation() {
+        if (navController != null) {
+            navController.popBackStack(navController.getGraph().getStartDestinationId(), false);
+        }
+    }
+
     @Override
     public boolean onSupportNavigateUp() {
         return (navController != null && navController.navigateUp())

@@ -22,12 +22,19 @@ public final class TutorialOverlay {
     private static final class Step {
         final int targetId;
         final int navigateTo;
+        final int route;
         final int title;
         final int body;
 
         Step(int targetId, int navigateTo, int title, int body) {
+            this(targetId, navigateTo, 0, title, body);
+        }
+
+        /** A step on a non-top-level screen, opened through the NavController. */
+        Step(int targetId, int navigateTo, int route, int title, int body) {
             this.targetId = targetId;
             this.navigateTo = navigateTo;
+            this.route = route;
             this.title = title;
             this.body = body;
         }
@@ -64,6 +71,24 @@ public final class TutorialOverlay {
                     R.string.tutorial_more_title, R.string.tutorial_more_body),
             new Step(R.id.profile_card, R.id.more,
                     R.string.tutorial_profile_title, R.string.tutorial_profile_body),
+            new Step(R.id.photo_row, 0, R.id.settings,
+                    R.string.tutorial_settings_photo_title,
+                    R.string.tutorial_settings_photo_body),
+            new Step(R.id.language_row, 0, 0,
+                    R.string.tutorial_settings_language_title,
+                    R.string.tutorial_settings_language_body),
+            new Step(R.id.theme_row, 0, 0,
+                    R.string.tutorial_settings_theme_title,
+                    R.string.tutorial_settings_theme_body),
+            new Step(R.id.app_lock_row, 0, 0,
+                    R.string.tutorial_settings_lock_title,
+                    R.string.tutorial_settings_lock_body),
+            new Step(R.id.notif_budget_row, 0, 0,
+                    R.string.tutorial_settings_alerts_title,
+                    R.string.tutorial_settings_alerts_body),
+            new Step(R.id.data_row, 0, 0,
+                    R.string.tutorial_settings_backup_title,
+                    R.string.tutorial_settings_backup_body),
             new Step(0, R.id.home,
                     R.string.tutorial_ready_title, R.string.tutorial_ready_body)
     };
@@ -75,7 +100,6 @@ public final class TutorialOverlay {
     private final OnBackPressedCallback backCallback;
     private View overlay;
     private int index;
-    private int initialDestination;
     private boolean navigated;
 
     public TutorialOverlay(AppCompatActivity activity, ViewGroup root, Runnable onDone) {
@@ -104,9 +128,6 @@ public final class TutorialOverlay {
     }
 
     public void show() {
-        if (activity instanceof MainActivity) {
-            initialDestination = ((MainActivity) activity).getSelectedTopLevelId();
-        }
         root.addView(overlay, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         render();
@@ -115,7 +136,7 @@ public final class TutorialOverlay {
     public void dismiss() {
         backCallback.remove();
         if (navigated && activity instanceof MainActivity) {
-            ((MainActivity) activity).navigateTopLevel(initialDestination);
+            ((MainActivity) activity).resetNavigation();
         }
         if (overlay.getParent() != null) {
             ((ViewGroup) overlay.getParent()).removeView(overlay);
@@ -129,6 +150,11 @@ public final class TutorialOverlay {
             return;
         }
         Step step = STEPS[index];
+        if (step.route != 0 && activity instanceof MainActivity) {
+            ((MainActivity) activity).navigate(step.route);
+            activity.getSupportFragmentManager().executePendingTransactions();
+            navigated = true;
+        }
         if (step.navigateTo != 0 && activity instanceof MainActivity) {
             MainActivity main = (MainActivity) activity;
             if (main.getSelectedTopLevelId() != step.navigateTo) {
@@ -158,6 +184,9 @@ public final class TutorialOverlay {
     /** Keeps a scrollable-screen target visible before the spotlight is drawn. */
     private void bringIntoView(View target) {
         View scroll = activity.findViewById(R.id.scroll);
+        if (scroll == null) {
+            scroll = activity.findViewById(R.id.settings_scroll);
+        }
         if (scroll == null || target == null) {
             return;
         }
