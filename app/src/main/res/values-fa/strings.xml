@@ -684,7 +684,7 @@
     <string name="onboarding_title_1">همه دارایی شما، یک‌جا</string>
     <string name="onboarding_body_1">حساب‌های نقدی، بانکی، پس‌انداز و اعتباری را ثبت کنید و موجودی واقعی را در یک نگاه ببینید.</string>
     <string name="onboarding_title_2">بودجه و هدف، حتی بدون اینترنت</string>
-    <string name="onboarding_body_2">برای هر دسته بودجه بگذارید، هدف پس‌انداز بسازید و قبض‌های تکرارشونده را خودکار ثبت کنید.</string>
+    <string name="onboarding_body_2">برای هر دسته بودجه بگذارید، هدف پسانداز بسازید و تراکنش‌های تکراری را خودکار ثبت ‌کنید.</string>
     <string name="onboarding_title_3">حریم خصوصی، از پایه</string>
     <string name="onboarding_body_3">اطلاعات شما هرگز از گوشی خارج نمی‌شود؛ بدون حساب، بدون فضای ابری و بدون ردیابی.</string>
     <string name="onboarding_language_title">زبان خود را انتخاب کنید</string>
@@ -708,7 +708,7 @@
     <string name="tutorial_reports_title">تصویر کاملتر را ببینید</string>
     <string name="tutorial_reports_body">گزارشها تراکنش‌های شما را به نمودار تبدیل می‌کنند تا ببینید پولتان در طول زمان کجا می‌رود.</string>
     <string name="tutorial_more_title">سایر امکانات در اینجا هستند</string>
-    <string name="tutorial_more_body">حسابها، دستهها، قبضهای تکرارشونده، اهداف پسانداز، پشتیبان گیری و تنظیمات در بخش «بیشتر» قرار دارند.</string>
+    <string name="tutorial_more_body">حسابها، دستهها، تراکنش‌های تکراری، اهداف پسانداز، پشتیبان گیری و تنظیمات در بخش «بیشتر» قرار دارند.</string>
     <string name="tutorial_ready_title">همه چیز آماده است</string>
     <string name="tutorial_ready_body">اولین تراکنش خود را اضافه کنید، بودجه بگذارید و هر وقت خواستید بقیه قسمت‌ها را کاوش کنید.</string>
 

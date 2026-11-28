@@ -684,7 +684,7 @@
     <string name="onboarding_title_1">All your money, one place</string>
     <string name="onboarding_body_1">Track cash, bank, savings and credit accounts, and see your real balance at a glance.</string>
     <string name="onboarding_title_2">Budgets and goals that work offline</string>
-    <string name="onboarding_body_2">Set spending limits by category, save toward goals, and let recurring bills record themselves.</string>
+    <string name="onboarding_body_2">Set spending limits by category, save toward goals, and let recurring transactions record themselves.</string>
     <string name="onboarding_title_3">Private by design</string>
     <string name="onboarding_body_3">Your data never leaves your phone — no account, no cloud, no tracking.</string>
     <string name="onboarding_language_title">Choose your language</string>
@@ -708,7 +708,7 @@
     <string name="tutorial_reports_title">See the bigger picture</string>
     <string name="tutorial_reports_body">Reports turn your transactions into charts, so you can spot where your money goes over time.</string>
     <string name="tutorial_more_title">Everything else lives here</string>
-    <string name="tutorial_more_body">Accounts, categories, recurring bills, savings goals, backup and settings are all under More.</string>
+    <string name="tutorial_more_body">Accounts, categories, recurring transactions, savings goals, backup and settings are all under More.</string>
     <string name="tutorial_ready_title">You’re all set</string>
     <string name="tutorial_ready_body">Add your first transaction, set a budget, and explore the rest whenever you like.</string>
 
