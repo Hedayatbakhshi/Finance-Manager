@@ -1,6 +1,7 @@
 package com.financemanager.app.ui.dashboard;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.LayoutInflater;
@@ -31,6 +32,7 @@ import com.financemanager.app.ui.common.UiUtils;
 import com.financemanager.app.ui.common.ViewModelFactory;
 import com.financemanager.app.utils.Icons;
 import com.financemanager.app.utils.Money;
+import com.financemanager.app.utils.ProfileImageHelper;
 import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.data.Entry;
 import com.github.mikephil.charting.data.LineData;
@@ -166,16 +168,28 @@ public class DashboardFragment extends Fragment {
         String name = settings.getUserName();
         if (name.isEmpty()) {
             binding.greeting.setText(R.string.welcome_back);
-            binding.avatarText.setText("FM");
         } else {
             binding.greeting.setText(name);
-            binding.avatarText.setText(UiUtils.initials(name));
+        }
+        applyAvatar();
+    }
+
+    private void applyAvatar() {
+        Bitmap photo = ProfileImageHelper.load(requireContext());
+        if (photo != null) {
+            binding.avatarImage.setImageBitmap(ProfileImageHelper.circular(photo));
+            binding.avatarImage.setVisibility(View.VISIBLE);
+            binding.avatarText.setVisibility(View.GONE);
+        } else {
+            binding.avatarImage.setImageBitmap(null);
+            binding.avatarImage.setVisibility(View.GONE);
+            binding.avatarText.setVisibility(View.VISIBLE);
+            binding.avatarText.setText(UiUtils.initials(settings.getUserName()));
         }
     }
 
     private void render(DashboardState state) {
         setGreeting();
-        binding.avatarText.setText(UiUtils.initials(settings.getUserName()));
         String currency = state.currency;
 
         binding.balance.setText(shouldMask() ? getString(R.string.masked_amount)

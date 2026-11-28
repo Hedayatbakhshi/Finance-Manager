@@ -712,4 +712,29 @@
     <string name="tutorial_ready_title">You’re all set</string>
     <string name="tutorial_ready_body">Add your first transaction, set a budget, and explore the rest whenever you like.</string>
 
+
+    <!-- Replay and profile photo -->
+    <string name="replay_tutorial">Replay guided tour</string>
+    <string name="replay_tutorial_summary">See the app walkthrough again</string>
+    <string name="profile_photo">Profile photo</string>
+    <string name="profile_photo_summary">Add or change your picture</string>
+    <string name="profile_photo_add">Add photo</string>
+    <string name="profile_photo_change">Change photo</string>
+    <string name="profile_photo_remove">Remove photo</string>
+    <string name="profile_photo_error">Could not add that picture</string>
+
+    <!-- More guided tour steps -->
+    <string name="tutorial_hide_balance_title">Privacy at a glance</string>
+    <string name="tutorial_hide_balance_body">Use this eye button to hide or show your balance when someone is nearby.</string>
+    <string name="tutorial_income_expense_title">Income and expenses</string>
+    <string name="tutorial_income_expense_body">These cards summarize money coming in and going out this month.</string>
+    <string name="tutorial_search_title">Find anything fast</string>
+    <string name="tutorial_search_body">Search here to find a transaction by title, category or amount.</string>
+    <string name="tutorial_filter_title">Filter your history</string>
+    <string name="tutorial_filter_body">Use the filter to narrow the list by date, category, account or type.</string>
+    <string name="tutorial_period_title">Switch the time range</string>
+    <string name="tutorial_period_body">Pick a period here to see reports for this month, last month, three months or the year.</string>
+    <string name="tutorial_profile_title">Make it yours</string>
+    <string name="tutorial_profile_body">Open your profile to set your name and photo. Your picture stays on this device.</string>
+
 </resources>

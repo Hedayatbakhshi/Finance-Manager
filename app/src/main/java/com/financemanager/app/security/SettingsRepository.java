@@ -32,6 +32,7 @@ public class SettingsRepository {
     private static final String SECURE_PREFS = "finance_settings_secure";
 
     private static final String KEY_NAME = "user_name";
+    private static final String KEY_PROFILE_IMAGE = "profile_image_file";
     private static final String KEY_CURRENCY = "default_currency";
     private static final String KEY_THEME = "theme_mode";
     private static final String KEY_ACCENT = "accent_palette";
@@ -110,6 +111,20 @@ public class SettingsRepository {
 
     public void setUserName(String name) {
         prefs.edit().putString(KEY_NAME, name == null ? "" : name.trim()).apply();
+    }
+
+    /** File name of the private profile photo, or null when none is set. */
+    @Nullable
+    public String getProfileImageName() {
+        return prefs.getString(KEY_PROFILE_IMAGE, null);
+    }
+
+    public void setProfileImageName(@Nullable String fileName) {
+        if (fileName == null) {
+            prefs.edit().remove(KEY_PROFILE_IMAGE).apply();
+        } else {
+            prefs.edit().putString(KEY_PROFILE_IMAGE, fileName).apply();
+        }
     }
 
     public String getCurrency() {

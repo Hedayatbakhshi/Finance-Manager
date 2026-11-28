@@ -12,6 +12,8 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -31,6 +33,7 @@ import com.financemanager.app.ui.common.CurrencyPicker;
 import com.financemanager.app.ui.common.LanguagePicker;
 import com.financemanager.app.ui.common.UiUtils;
 import com.financemanager.app.utils.LanguageHelper;
+import com.financemanager.app.utils.ProfileImageHelper;
 import com.financemanager.app.utils.ThemeHelper;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -40,6 +43,20 @@ public class SettingsFragment extends Fragment {
     private FragmentSettingsBinding binding;
     private SettingsRepository settings;
     private FinanceRepository repository;
+
+    private final ActivityResultLauncher<String[]> photoLauncher = registerForActivityResult(
+            new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri == null || binding == null) {
+                    return;
+                }
+                String fileName = ProfileImageHelper.save(requireContext(), uri);
+                if (fileName == null) {
+                    UiUtils.snackbar(binding.getRoot(), getString(R.string.profile_photo_error));
+                    return;
+                }
+                settings.setProfileImageName(fileName);
+                render();
+            });
 
     @Nullable
     @Override
@@ -59,6 +76,7 @@ public class SettingsFragment extends Fragment {
         binding.toolbar.setNavigationOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigateUp());
 
+        binding.photoRow.getRoot().setOnClickListener(v -> onProfilePhotoClick());
         binding.nameRow.getRoot().setOnClickListener(v -> editName());
         binding.currencyRow.getRoot().setOnClickListener(v -> pickCurrency());
         binding.languageRow.getRoot().setOnClickListener(v -> pickLanguage());
@@ -98,6 +116,10 @@ public class SettingsFragment extends Fragment {
 
     private void render() {
         String name = settings.getUserName();
+        valueRow(binding.photoRow, R.string.profile_photo, R.string.profile_photo_summary,
+                settings.getProfileImageName() == null
+                        ? getString(R.string.profile_photo_add)
+                        : getString(R.string.profile_photo_change));
         valueRow(binding.nameRow, R.string.your_name, R.string.your_name_hint,
                 name == null || name.trim().isEmpty()
                         ? getString(R.string.more_profile_name) : name);
@@ -315,6 +337,28 @@ public class SettingsFragment extends Fragment {
         }
     }
 
+    private void onProfilePhotoClick() {
+        if (settings.getProfileImageName() == null) {
+            photoLauncher.launch(new String[]{"image/*"});
+            return;
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.profile_photo)
+                .setItems(new CharSequence[]{
+                        getString(R.string.profile_photo_change),
+                        getString(R.string.profile_photo_remove)}, (dialog, which) -> {
+                    if (which == 0) {
+                        photoLauncher.launch(new String[]{"image/*"});
+                    } else {
+                        ProfileImageHelper.remove(requireContext());
+                        settings.setProfileImageName(null);
+                        render();
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
     private void editName() {
         EditText input = new EditText(requireContext());
         input.setText(settings.getUserName());
@@ -484,6 +528,8 @@ public class SettingsFragment extends Fragment {
                     repository.clearAllData(new FinanceRepository.Callback<Void>() {
                         @Override
                         public void onSuccess(Void value) {
+                            ProfileImageHelper.remove(requireContext());
+                            settings.setProfileImageName(null);
                             repository.seedIfNeeded(requireContext(), settings.getCurrency(), () -> {
                                 if (binding == null) {
                                     return;

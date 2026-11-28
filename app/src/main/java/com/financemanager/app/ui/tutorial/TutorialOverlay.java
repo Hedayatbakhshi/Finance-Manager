@@ -36,9 +36,19 @@ public final class TutorialOverlay {
     private static final Step[] STEPS = {
             new Step(R.id.balance, 0,
                     R.string.tutorial_balance_title, R.string.tutorial_balance_body),
+            new Step(R.id.toggle_balance, 0,
+                    R.string.tutorial_hide_balance_title,
+                    R.string.tutorial_hide_balance_body),
+            new Step(R.id.income_amount, 0,
+                    R.string.tutorial_income_expense_title,
+                    R.string.tutorial_income_expense_body),
             new Step(R.id.transactions, 0,
                     R.string.tutorial_transaction_title, R.string.tutorial_transaction_body),
-            new Step(R.id.fab, R.id.transactions,
+            new Step(R.id.search_input, R.id.transactions,
+                    R.string.tutorial_search_title, R.string.tutorial_search_body),
+            new Step(R.id.filter_button, 0,
+                    R.string.tutorial_filter_title, R.string.tutorial_filter_body),
+            new Step(R.id.fab, 0,
                     R.string.tutorial_add_transaction_title,
                     R.string.tutorial_add_transaction_body),
             new Step(R.id.budgets, 0,
@@ -48,8 +58,12 @@ public final class TutorialOverlay {
                     R.string.tutorial_create_budget_body),
             new Step(R.id.reports, 0,
                     R.string.tutorial_reports_title, R.string.tutorial_reports_body),
+            new Step(R.id.period_group, R.id.reports,
+                    R.string.tutorial_period_title, R.string.tutorial_period_body),
             new Step(R.id.more, 0,
                     R.string.tutorial_more_title, R.string.tutorial_more_body),
+            new Step(R.id.profile_card, R.id.more,
+                    R.string.tutorial_profile_title, R.string.tutorial_profile_body),
             new Step(0, R.id.home,
                     R.string.tutorial_ready_title, R.string.tutorial_ready_body)
     };
@@ -137,7 +151,35 @@ public final class TutorialOverlay {
         binding.body.setText(step.body);
         binding.next.setText(index == STEPS.length - 1
                 ? R.string.tutorial_done : R.string.tutorial_next);
+        bringIntoView(target);
         overlay.post(() -> positionBubble(target));
+    }
+
+    /** Keeps a scrollable-screen target visible before the spotlight is drawn. */
+    private void bringIntoView(View target) {
+        View scroll = activity.findViewById(R.id.scroll);
+        if (scroll == null || target == null) {
+            return;
+        }
+        ViewParent parent = target.getParent();
+        boolean inside = false;
+        while (parent instanceof View) {
+            if (parent == scroll) {
+                inside = true;
+                break;
+            }
+            parent = parent.getParent();
+        }
+        if (!inside) {
+            return;
+        }
+        int[] targetLocation = new int[2];
+        int[] scrollLocation = new int[2];
+        target.getLocationInWindow(targetLocation);
+        scroll.getLocationInWindow(scrollLocation);
+        int delta = targetLocation[1] - scrollLocation[1] + target.getHeight() / 2
+                - scroll.getHeight() / 2;
+        scroll.scrollBy(0, delta);
     }
 
     private void positionBubble(View target) {

@@ -1,5 +1,10 @@
 package com.financemanager.app.ui.more;
 
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,6 +15,7 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
@@ -19,9 +25,11 @@ import com.financemanager.app.R;
 import com.financemanager.app.databinding.FragmentMoreBinding;
 import com.financemanager.app.databinding.ItemMoreBinding;
 import com.financemanager.app.security.SettingsRepository;
+import com.financemanager.app.ui.MainActivity;
 import com.financemanager.app.ui.common.LanguagePicker;
 import com.financemanager.app.ui.common.UiUtils;
 import com.financemanager.app.utils.LanguageHelper;
+import com.financemanager.app.utils.ProfileImageHelper;
 
 /** Hub for secondary screens and app information. */
 public class MoreFragment extends Fragment {
@@ -42,10 +50,7 @@ public class MoreFragment extends Fragment {
         SettingsRepository settings = ((FinanceManagerApp) requireActivity().getApplication())
                 .container().settings();
 
-        String name = settings.getUserName();
-        binding.avatar.setText(UiUtils.initials(name));
-        binding.name.setText(name == null || name.trim().isEmpty()
-                ? getString(R.string.more_profile_name) : name);
+        renderProfile(settings);
         binding.subtitle.setText(getString(R.string.more_currency_summary,
                 settings.getCurrency()));
         binding.profileCard.setOnClickListener(v -> navigate(R.id.settings));
@@ -74,8 +79,48 @@ public class MoreFragment extends Fragment {
                 R.string.settings, R.string.more_settings_subtitle, R.id.settings);
         addRow(binding.systemContainer, R.drawable.ic_action_info,
                 R.string.about, R.string.about_data_storage, R.id.about);
+        addRow(binding.systemContainer, R.drawable.ic_action_info,
+                R.string.replay_tutorial, getString(R.string.replay_tutorial_summary),
+                this::replayTutorial);
 
         binding.version.setText(getString(R.string.app_version_label, BuildConfig.VERSION_NAME));
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (binding != null) {
+            SettingsRepository settings = ((FinanceManagerApp) requireActivity().getApplication())
+                    .container().settings();
+            renderProfile(settings);
+        }
+    }
+
+    private void renderProfile(SettingsRepository settings) {
+        String name = settings.getUserName();
+        Bitmap photo = ProfileImageHelper.load(requireContext());
+        if (photo != null) {
+            binding.avatar.setText("");
+            binding.avatar.setBackground(
+                    new BitmapDrawable(getResources(), ProfileImageHelper.circular(photo)));
+            binding.avatar.setBackgroundTintList(null);
+        } else {
+            binding.avatar.setText(UiUtils.initials(name));
+            Drawable background = AppCompatResources.getDrawable(
+                    requireContext(), R.drawable.bg_circle);
+            binding.avatar.setBackground(background);
+            binding.avatar.setBackgroundTintList(ColorStateList.valueOf(
+                    UiUtils.themeColor(binding.avatar, androidx.appcompat.R.attr.colorPrimary)));
+        }
+        binding.name.setText(name == null || name.trim().isEmpty()
+                ? getString(R.string.more_profile_name) : name);
+    }
+
+    private void replayTutorial() {
+        Activity activity = requireActivity();
+        if (activity instanceof MainActivity) {
+            ((MainActivity) activity).startTutorial();
+        }
     }
 
     private void addRow(LinearLayout container, @DrawableRes int icon,

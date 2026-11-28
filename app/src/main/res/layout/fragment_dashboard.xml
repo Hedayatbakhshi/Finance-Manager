@@ -70,6 +70,14 @@
                 android:contentDescription="@string/cd_profile"
                 android:focusable="true">
 
+                <ImageView
+                    android:id="@+id/avatar_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+
                 <TextView
                     android:id="@+id/avatar_text"
                     android:layout_width="wrap_content"

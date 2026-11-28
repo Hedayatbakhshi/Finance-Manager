@@ -712,4 +712,29 @@
     <string name="tutorial_ready_title">همه چیز آماده است</string>
     <string name="tutorial_ready_body">اولین تراکنش خود را اضافه کنید، بودجه بگذارید و هر وقت خواستید بقیه قسمت‌ها را کاوش کنید.</string>
 
+
+    <!-- Replay and profile photo -->
+    <string name="replay_tutorial">نمایش مجدد تور راهنما</string>
+    <string name="replay_tutorial_summary">دوباره توضیحات برنامه را ببینید</string>
+    <string name="profile_photo">عکس نمایه</string>
+    <string name="profile_photo_summary">افزودن یا تغییر عکس شما</string>
+    <string name="profile_photo_add">افزودن عکس</string>
+    <string name="profile_photo_change">تغییر عکس</string>
+    <string name="profile_photo_remove">حذف عکس</string>
+    <string name="profile_photo_error">نتوانستیم این عکس را اضافه کنیم</string>
+
+    <!-- More guided tour steps -->
+    <string name="tutorial_hide_balance_title">حریم خصوصی در یک نگاه</string>
+    <string name="tutorial_hide_balance_body">با این دکمه چشم می‌توانید موجودی خود را وقتی کسی نزدیک است پنهان یا نشان دهید.</string>
+    <string name="tutorial_income_expense_title">درآمد و هزینه</string>
+    <string name="tutorial_income_expense_body">این کارت‌ها خلاصه پول ورودی و خروجی این ماه را نشان می‌دهند.</string>
+    <string name="tutorial_search_title">جستجوی سریع</string>
+    <string name="tutorial_search_body">اینجا جستجو کنید تا تراکنشی را بر اساس عنوان، دسته یا مبلغ پیدا کنید.</string>
+    <string name="tutorial_filter_title">فیلتر کردن تراکنش‌ها</string>
+    <string name="tutorial_filter_body">با فیلتر می‌توانید لیست را بر اساس تاریخ، دسته، حساب یا نوع محدود کنید.</string>
+    <string name="tutorial_period_title">تغییر بازه زمانی</string>
+    <string name="tutorial_period_body">برای دیدن گزارش‌های این ماه، ماه قبل، سه ماه یا سال، بازه را اینجا انتخاب کنید.</string>
+    <string name="tutorial_profile_title">برنامه را شخصی کنید</string>
+    <string name="tutorial_profile_body">برای تنظیم نام و عکس خود وارد نمایه شوید. عکس شما فقط در همین دستگاه ذخیره می‌شود.</string>
+
 </resources>

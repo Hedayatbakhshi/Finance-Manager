@@ -225,17 +225,28 @@ public class MainActivity extends AppCompatActivity {
         if (tutorial != null || !settings.isOnboardingDone() || settings.isTutorialDone()) {
             return;
         }
-        binding.getRoot().post(() -> {
-            if (isFinishing() || isDestroyed() || tutorial != null
-                    || binding.getRoot().getVisibility() != View.VISIBLE) {
-                return;
-            }
-            tutorial = new TutorialOverlay(this, binding.getRoot(), () -> {
-                settings.markTutorialDone();
-                tutorial = null;
-            });
-            tutorial.show();
+        binding.getRoot().post(this::showTutorial);
+    }
+
+    /** Replays the guided tour on demand (e.g. from the More screen). */
+    public void startTutorial() {
+        if (tutorial != null || binding.getRoot().getVisibility() != View.VISIBLE) {
+            return;
+        }
+        navigateTopLevel(R.id.home);
+        binding.getRoot().post(this::showTutorial);
+    }
+
+    private void showTutorial() {
+        if (isFinishing() || isDestroyed() || tutorial != null
+                || binding.getRoot().getVisibility() != View.VISIBLE) {
+            return;
+        }
+        tutorial = new TutorialOverlay(this, binding.getRoot(), () -> {
+            container.settings().markTutorialDone();
+            tutorial = null;
         });
+        tutorial.show();
     }
 
     private void applyScreenshotPolicy() {
