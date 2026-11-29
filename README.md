@@ -47,7 +47,23 @@ currency alongside USD, PKR and other ISO codes.
 
 ## Screenshots
 
-Captured on device in Persian (RTL), light theme.
+Captured on device in light theme, in English (LTR) and Persian (RTL).
+
+### English (LTR)
+
+| Dashboard (home) | Dashboard (budget overview) | New transaction | Transactions |
+| --- | --- | --- | --- |
+| <img src="finance%20screenshots/dashboard-home-english.png" width="160" alt="Dashboard home screen in English"> | <img src="finance%20screenshots/dashboard-budget-overview-english.png" width="160" alt="Dashboard budget overview in English"> | <img src="finance%20screenshots/new-transaction-english.png" width="160" alt="New transaction screen in English"> | <img src="finance%20screenshots/transactions-list-english.png" width="160" alt="Transactions list in English"> |
+
+| Reports | Reports (categories) | More menu | More menu (lower) |
+| --- | --- | --- | --- |
+| <img src="finance%20screenshots/reports-english.png" width="160" alt="Reports screen in English"> | <img src="finance%20screenshots/reports-categories-english.png" width="160" alt="Reports category breakdown in English"> | <img src="finance%20screenshots/more-menu-english.png" width="160" alt="More menu in English"> | <img src="finance%20screenshots/more-menu-lower-english.png" width="160" alt="More menu scrolled down in English"> |
+
+**Accounts**
+
+<img src="finance%20screenshots/accounts-english.png" width="160" alt="Accounts screen in English">
+
+### Persian (RTL)
 
 | Dashboard (home) | Dashboard (budget overview) | Transactions | New transaction |
 | --- | --- | --- | --- |
