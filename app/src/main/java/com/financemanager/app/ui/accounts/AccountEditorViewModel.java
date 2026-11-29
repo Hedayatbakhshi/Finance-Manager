@@ -24,9 +24,16 @@ public class AccountEditorViewModel extends ViewModel {
     public String color = "#3E6DB5";
     public Account editing;
 
+    /** True once the user picked a currency, so an in-flight load cannot overwrite it. */
+    private boolean currencyTouched;
+
     public AccountEditorViewModel(@NonNull FinanceRepository repository, String defaultCurrency) {
         this.repository = repository;
         this.currency = defaultCurrency;
+    }
+
+    public void markCurrencyTouched() {
+        currencyTouched = true;
     }
 
     public LiveData<Account> getLoaded() {
@@ -51,7 +58,9 @@ public class AccountEditorViewModel extends ViewModel {
                 }
                 editing = value;
                 type = value.type;
-                currency = value.currency;
+                if (!currencyTouched) {
+                    currency = value.currency;
+                }
                 icon = value.icon;
                 color = value.color;
                 loaded.setValue(value);
@@ -71,6 +80,12 @@ public class AccountEditorViewModel extends ViewModel {
         }
         if (name == null || name.trim().isEmpty()) {
             callback.onError("Enter an account name");
+            return;
+        }
+        if (isEditing() && editing == null) {
+            // Saving before the account has loaded would insert a duplicate with
+            // the default currency instead of keeping the user's choice.
+            callback.onError("Account is still loading");
             return;
         }
         Account account = editing != null ? editing : new Account();

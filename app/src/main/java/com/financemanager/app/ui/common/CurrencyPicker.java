@@ -71,7 +71,7 @@ public final class CurrencyPicker {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.save, (dialog, which) -> {
                     String code = input.getText().toString().trim().toUpperCase(Locale.ROOT);
-                    if (code.matches("[A-Z]{3}")) {
+                    if (Money.isValidCurrencyCode(code)) {
                         onSelected.accept(code);
                     } else {
                         UiUtils.snackbar(input, context.getString(R.string.currency_invalid));

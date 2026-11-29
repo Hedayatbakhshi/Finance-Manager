@@ -388,14 +388,11 @@ public class SettingsFragment extends Fragment {
 
     private void pickCurrency() {
         CurrencyPicker.show(requireContext(), settings.getCurrency(), code -> {
-            String previousCurrency = settings.getCurrency();
+            // Account currencies are explicit user choices: changing the default must
+            // never silently re-denominate an existing account.
             settings.setCurrency(code);
             render();
-            repository.updateCurrencyForUnusedAccounts(previousCurrency, code, () -> {
-                if (isAdded()) {
-                    ((MainActivity) requireActivity()).refreshAfterCurrencyChange();
-                }
-            });
+            ((MainActivity) requireActivity()).refreshAfterCurrencyChange();
         });
     }
 

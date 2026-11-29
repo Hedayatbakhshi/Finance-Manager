@@ -245,10 +245,11 @@ public class RecurringEditorFragment extends Fragment {
         renderAccount(binding.accountField, viewModel.selectedAccountId);
         renderAccount(binding.toAccountField, viewModel.selectedToAccountId);
         Account account = findAccount(viewModel.selectedAccountId);
-        binding.currencySymbol.setText(Money.symbol(account == null
-                ? ((FinanceManagerApp) requireActivity().getApplication())
-                .container().settings().getCurrency()
-                : account.currency));
+        String code = account != null ? account.currency
+                : (viewModel.selectedAccountId > 0 ? null
+                : ((FinanceManagerApp) requireActivity().getApplication())
+                        .container().settings().getCurrency());
+        binding.currencySymbol.setText(Money.symbol(code));
         binding.nextDateField.fieldValue.setText(DateUtils.formatDay(viewModel.nextDate));
         binding.nextDateField.fieldIconContainer.setVisibility(View.GONE);
     }

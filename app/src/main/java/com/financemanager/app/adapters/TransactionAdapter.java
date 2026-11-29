@@ -91,7 +91,8 @@ public class TransactionAdapter
 
         void bind(TransactionWithDetails item) {
             TransactionEntity transaction = item.transaction;
-            String currency = item.accountCurrency == null ? "USD" : item.accountCurrency;
+            // Never relabel an unknown account currency as dollars.
+            String currency = item.accountCurrency;
             binding.title.setText(transaction.title);
 
             android.content.Context context = binding.getRoot().getContext();

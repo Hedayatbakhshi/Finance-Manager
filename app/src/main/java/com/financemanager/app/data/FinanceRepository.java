@@ -463,28 +463,6 @@ public class FinanceRepository {
         }));
     }
 
-    /**
-     * Updates only unused zero-balance accounts when the app default changes. Accounts
-     * with financial history keep their existing denomination.
-     */
-    public void updateCurrencyForUnusedAccounts(String oldCurrency, String newCurrency,
-                                                @Nullable Runnable onDone) {
-        if (!com.financemanager.app.utils.Money.isValidCurrencyCode(oldCurrency)
-                || !com.financemanager.app.utils.Money.isValidCurrencyCode(newCurrency)) {
-            if (onDone != null) mainHandler.post(onDone);
-            return;
-        }
-        executor.execute(() -> {
-            try {
-                database.accountDao().updateCurrencyForUnusedAccounts(oldCurrency, newCurrency,
-                        System.currentTimeMillis());
-            } catch (Exception e) {
-                Log.e(TAG, "Could not update unused account currencies", e);
-            }
-            if (onDone != null) mainHandler.post(onDone);
-        });
-    }
-
     public void loadBudget(long id, Callback<Budget> callback) {
         runAsync(() -> database.budgetDao().getById(id), callback);
     }

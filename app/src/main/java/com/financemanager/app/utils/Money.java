@@ -242,7 +242,9 @@ public final class Money {
             return false;
         }
         String trimmed = code.trim().toUpperCase(Locale.ROOT);
-        if (!trimmed.matches("[A-Z]{3}")) {
+        // XXX is the ISO "no currency" sentinel used for legacy records; it is not
+        // a currency the user can choose or that a report can total.
+        if (!trimmed.matches("[A-Z]{3}") || "XXX".equals(trimmed)) {
             return false;
         }
         try {

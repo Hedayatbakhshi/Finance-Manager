@@ -106,5 +106,8 @@ public class MoneyTest {
         assertFalse(Money.isValidCurrencyCode("US"));
         assertFalse(Money.isValidCurrencyCode("US1"));
         assertFalse(Money.isValidCurrencyCode(null));
+        // XXX is the legacy "unset" marker, not a selectable currency.
+        assertFalse(Money.isValidCurrencyCode("XXX"));
+        assertFalse(Money.isValidCurrencyCode(" xxx "));
     }
 }

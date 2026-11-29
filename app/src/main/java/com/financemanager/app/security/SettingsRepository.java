@@ -11,6 +11,7 @@ import androidx.security.crypto.MasterKey;
 
 import com.financemanager.app.models.TransactionTemplate;
 import com.financemanager.app.models.TransactionType;
+import com.financemanager.app.utils.Money;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -142,7 +143,7 @@ public class SettingsRepository {
     }
 
     public void setCurrency(String code) {
-        if (code != null && code.trim().matches("[A-Za-z]{3}")) {
+        if (Money.isValidCurrencyCode(code)) {
             prefs.edit().putString(KEY_CURRENCY, code.trim().toUpperCase(Locale.ROOT)).apply();
         }
     }

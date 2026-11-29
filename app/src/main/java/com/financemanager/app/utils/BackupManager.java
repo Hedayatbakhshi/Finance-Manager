@@ -355,8 +355,7 @@ public class BackupManager {
                 account.name = uniqueAccountName(name);
                 account.type = AccountType.fromKey(item.optString("type", "CASH"));
                 account.initialBalanceMinor = item.optLong("initial_balance_minor", 0);
-                String currency = item.optString("currency", "USD").toUpperCase();
-                account.currency = Money.isValidCurrencyCode(currency) ? currency : "USD";
+                account.currency = restoreCurrency(item.optString("currency", ""));
                 account.color = item.optString("color", "#3E6DB5");
                 account.icon = item.optString("icon", "account_cash");
                 account.createdAt = item.optLong("created_at", now);
@@ -398,8 +397,7 @@ public class BackupManager {
                 household.name = uniqueHouseholdName(name.isEmpty() ? "Restored household" : name);
                 household.description = item.optString("description", "");
                 household.monthlyBudgetMinor = item.optLong("monthly_budget_minor", 0);
-                String currency = item.optString("currency", "USD").toUpperCase();
-                household.currency = Money.isValidCurrencyCode(currency) ? currency : "USD";
+                household.currency = restoreCurrency(item.optString("currency", ""));
                 household.createdAt = item.optLong("created_at", now);
                 household.updatedAt = now;
                 long newId = database.householdDao().insert(household);

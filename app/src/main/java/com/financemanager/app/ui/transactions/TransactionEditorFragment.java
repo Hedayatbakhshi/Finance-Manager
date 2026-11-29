@@ -91,7 +91,6 @@ public class TransactionEditorFragment extends Fragment {
                 NavHostFragment.findNavController(this).navigateUp());
         binding.delete.setVisibility(viewModel.isEditing() ? View.VISIBLE : View.GONE);
         binding.duplicate.setVisibility(viewModel.isEditing() ? View.VISIBLE : View.GONE);
-        binding.currencySymbol.setText(Money.symbol(settings.getCurrency()));
 
         binding.categoryField.fieldLabel.setText(R.string.category);
         binding.accountField.fieldLabel.setText(R.string.from_account);
@@ -127,6 +126,7 @@ public class TransactionEditorFragment extends Fragment {
         renderAccountField();
         renderToAccountField();
         renderCategoryField();
+        renderCurrency();
 
         getParentFragmentManager().setFragmentResultListener(PickerBottomSheet.RESULT_KEY,
                 getViewLifecycleOwner(), (key, bundle) -> {
@@ -327,8 +327,11 @@ public class TransactionEditorFragment extends Fragment {
 
     private void renderCurrency() {
         Account account = findAccount(viewModel.selectedAccountId);
-        binding.currencySymbol.setText(Money.symbol(account == null
-                ? settings.getCurrency() : account.currency));
+        // A selected account that is not in the cached list must not be shown as USD;
+        // only a genuinely unselected account falls back to the app default.
+        String code = account != null ? account.currency
+                : (viewModel.selectedAccountId > 0 ? null : settings.getCurrency());
+        binding.currencySymbol.setText(Money.symbol(code));
     }
 
     private Account findAccount(long id) {

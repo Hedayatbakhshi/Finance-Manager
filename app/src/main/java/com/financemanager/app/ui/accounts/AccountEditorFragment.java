@@ -91,6 +91,7 @@ public class AccountEditorFragment extends Fragment {
         binding.currencyField.fieldLabel.setText(R.string.currency);
         binding.currencyField.fieldRoot.setOnClickListener(v -> CurrencyPicker.show(
                 requireContext(), viewModel.currency, code -> {
+                    viewModel.markCurrencyTouched();
                     viewModel.currency = code;
                     renderCurrency();
                 }));

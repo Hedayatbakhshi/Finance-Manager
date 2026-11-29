@@ -98,12 +98,4 @@ public interface AccountDao {
 
     @Query("SELECT COUNT(*) FROM accounts WHERE currency = :currency")
     int countByCurrency(String currency);
-
-    @Query("UPDATE accounts SET currency = :newCurrency, updated_at = :updatedAt"
-            + " WHERE currency = :oldCurrency AND initial_balance_minor = 0"
-            + " AND NOT EXISTS (SELECT 1 FROM transactions t"
-            + "     WHERE t.account_id = accounts.id OR t.to_account_id = accounts.id)"
-            + " AND NOT EXISTS (SELECT 1 FROM recurring_transactions r"
-            + "     WHERE r.account_id = accounts.id OR r.to_account_id = accounts.id)")
-    int updateCurrencyForUnusedAccounts(String oldCurrency, String newCurrency, long updatedAt);
 }
