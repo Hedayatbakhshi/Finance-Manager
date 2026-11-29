@@ -14,19 +14,19 @@ currency alongside USD, PKR and other ISO codes.
 
 ## Screenshots
 
-Captured on device in English (LTR) and Persian (RTL), light and dark themes.
+Captured on device in Persian (RTL), light theme.
 
-| Dashboard (English) | Dashboard (Persian) | First-run language chooser | Intro: all assets in one place | Intro: budgets and goals offline |
-| --- | --- | --- | --- | --- |
-| <img src="finance%20screenshots/Screenshot_20261124-224344.png" width="160" alt="Dashboard in English, light theme"> | <img src="finance%20screenshots/Screenshot_20261129-081312.png" width="160" alt="Dashboard in Persian, light theme"> | <img src="finance%20screenshots/Screenshot_20261129-073107.png" width="160" alt="First-run language chooser"> | <img src="finance%20screenshots/Screenshot_20261129-073115.png" width="160" alt="Intro slide about assets"> | <img src="finance%20screenshots/Screenshot_20261129-073118.png" width="160" alt="Intro slide about budgets and goals"> |
+| Dashboard (home) | Dashboard (budget overview) | Transactions | New transaction |
+| --- | --- | --- | --- |
+| <img src="finance%20screenshots/dashboard-home-persian.png" width="160" alt="Dashboard home screen in Persian"> | <img src="finance%20screenshots/dashboard-budget-overview-persian.png" width="160" alt="Dashboard budget overview in Persian"> | <img src="finance%20screenshots/transactions-list-persian.png" width="160" alt="Transactions list in Persian"> | <img src="finance%20screenshots/new-transaction-persian.png" width="160" alt="New transaction screen in Persian"> |
 
-| Tour: total balance | Tour: income & expenses | Tour: transactions | Tour: create a budget | Tour: budgets |
-| --- | --- | --- | --- | --- |
-| <img src="finance%20screenshots/Screenshot_20261129-073125.png" width="160" alt="Guided tour highlighting total balance"> | <img src="finance%20screenshots/Screenshot_20261129-073131.png" width="160" alt="Guided tour highlighting income and expenses"> | <img src="finance%20screenshots/Screenshot_20261129-073135.png" width="160" alt="Guided tour highlighting transactions"> | <img src="finance%20screenshots/Screenshot_20261129-073141.png" width="160" alt="Guided tour highlighting new budget"> | <img src="finance%20screenshots/Screenshot_20261129-073138.png" width="160" alt="Guided tour highlighting budgets"> |
+| Budgets | Reports | More menu | More menu (lower) |
+| --- | --- | --- | --- |
+| <img src="finance%20screenshots/budgets-list-persian.png" width="160" alt="Budgets screen in Persian"> | <img src="finance%20screenshots/reports-persian.png" width="160" alt="Reports screen in Persian"> | <img src="finance%20screenshots/more-menu-persian.png" width="160" alt="More menu in Persian"> | <img src="finance%20screenshots/more-menu-lower-persian.png" width="160" alt="More menu scrolled down in Persian"> |
 
-| Tour: reports | Tour: More | Tour complete | More screen | Settings | About |
-| --- | --- | --- | --- | --- | --- |
-| <img src="finance%20screenshots/Screenshot_20261129-073144.png" width="160" alt="Guided tour highlighting reports"> | <img src="finance%20screenshots/Screenshot_20261129-073148.png" width="160" alt="Guided tour highlighting More"> | <img src="finance%20screenshots/Screenshot_20261129-073152.png" width="160" alt="Final guided tour message"> | <img src="finance%20screenshots/Screenshot_20261129-081240.png" width="160" alt="More screen in Persian"> | <img src="finance%20screenshots/Screenshot_20261129-081303.png" width="160" alt="Settings screen in Persian"> | <img src="finance%20screenshots/Screenshot_20261129-081246.png" width="160" alt="About screen in Persian"> |
+| Settings | Accent color picker | About |
+| --- | --- | --- |
+| <img src="finance%20screenshots/settings-persian.png" width="160" alt="Settings screen in Persian"> | <img src="finance%20screenshots/accent-color-dialog-persian.png" width="160" alt="Accent color picker in Persian"> | <img src="finance%20screenshots/about-persian.png" width="160" alt="About screen in Persian"> |
 
 ## Requirements
 
