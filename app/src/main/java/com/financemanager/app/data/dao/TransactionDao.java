@@ -13,6 +13,7 @@ import com.financemanager.app.models.DailyTotal;
 import com.financemanager.app.models.MonthlyTotal;
 import com.financemanager.app.models.TransactionType;
 import com.financemanager.app.models.TransactionWithDetails;
+import com.financemanager.app.utils.DuplicateDetector;
 
 import java.util.List;
 
@@ -69,6 +70,24 @@ public interface TransactionDao {
                                                            Long categoryId, Long accountId,
                                                            Long minAmount, Long maxAmount,
                                                            int sort);
+
+    /**
+     * Cheap pre-filter for advisory duplicate detection. The final, stricter comparison is
+     * performed by DuplicateDetector on the background thread (including text similarity and
+     * transfer destination), so this query intentionally keeps a generous candidate limit.
+     */
+    @Query(DETAIL_SELECT
+            + " WHERE t.type = :type AND t.amount_minor = :amountMinor"
+            + " AND t.account_id = :accountId"
+            + " AND (:currency IS NULL OR UPPER(a.currency) = UPPER(:currency))"
+            + " AND (:categoryId IS NULL OR t.category_id = :categoryId)"
+            + " AND t.date >= :fromDate AND t.date <= :toDate"
+            + " AND (:excludeId IS NULL OR t.id != :excludeId)"
+            + " ORDER BY t.date DESC, t.id DESC LIMIT " + DuplicateDetector.CANDIDATE_LIMIT)
+    List<TransactionWithDetails> findDuplicateCandidates(TransactionType type, long amountMinor,
+                                                          long accountId, String currency,
+                                                          Long categoryId, long fromDate,
+                                                          long toDate, Long excludeId);
 
     @Query(DETAIL_SELECT
             + " WHERE (t.account_id = :accountId OR t.to_account_id = :accountId)"

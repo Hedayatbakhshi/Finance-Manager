@@ -572,6 +572,12 @@
     <string name="duplicate_transaction">Duplicate transaction</string>
     <string name="duplicate_transaction_title">Save a copy?</string>
     <string name="duplicate_transaction_message">A new transaction with the same details will be saved. The original stays unchanged.</string>
+    <string name="duplicate_warning_title">Possible duplicate transaction</string>
+    <string name="duplicate_warning_message">A similar transaction already exists:\n\n%1$s\n\nReview it before saving. No existing transaction will be changed.</string>
+    <string name="duplicate_warning_entry">%1$s · %2$s · %3$s</string>
+    <string name="duplicate_warning_more">+ %1$d more</string>
+    <string name="duplicate_save_anyway">Save anyway</string>
+    <string name="untitled_transaction">Untitled transaction</string>
     <string name="budget_saved">Budget saved</string>
     <string name="goal_saved">Savings goal saved</string>
     <string name="recurring_saved">Recurring transaction saved</string>

@@ -572,6 +572,12 @@
     <string name="duplicate_transaction">تکرار تراکنش</string>
     <string name="duplicate_transaction_title">یک نسخه ذخیره شود؟</string>
     <string name="duplicate_transaction_message">تراکنشی جدید با همین جزئیات ذخیره می‌شود. تراکنش اصلی بدون تغییر می‌ماند.</string>
+    <string name="duplicate_warning_title">تراکنش مشابهی وجود دارد</string>
+    <string name="duplicate_warning_message">تراکنش مشابهی از قبل ثبت شده است:\n\n%1$s\n\nقبل از ذخیره آن را بررسی کنید. هیچ تراکنش موجودی تغییر نخواهد کرد.</string>
+    <string name="duplicate_warning_entry">%1$s · %2$s · %3$s</string>
+    <string name="duplicate_warning_more">\u200E+%1$d\u200E مورد دیگر</string>
+    <string name="duplicate_save_anyway">با این حال ذخیره شود</string>
+    <string name="untitled_transaction">تراکنش بدون عنوان</string>
     <string name="budget_saved">بودجه ذخیره شد</string>
     <string name="goal_saved">هدف پس‌انداز ذخیره شد</string>
     <string name="recurring_saved">تراکنش تکراری ذخیره شد</string>

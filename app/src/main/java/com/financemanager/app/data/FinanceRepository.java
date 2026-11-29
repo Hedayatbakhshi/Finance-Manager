@@ -30,9 +30,11 @@ import com.financemanager.app.models.TransactionWithDetails;
 import com.financemanager.app.utils.DataEraser;
 import com.financemanager.app.utils.DateUtils;
 import com.financemanager.app.utils.DefaultData;
+import com.financemanager.app.utils.DuplicateDetector;
 import com.financemanager.app.utils.LanguageHelper;
 import com.financemanager.app.utils.Money;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
@@ -443,6 +445,34 @@ public class FinanceRepository {
             }
             transaction.id = 0;
             return saveTransactionSync(transaction, true);
+        }, callback);
+    }
+
+    /**
+     * Finds existing transactions that look like the one currently being entered. This is
+     * advisory only: it never modifies data and the caller may still save after a warning.
+     * The whole-day bounds tolerate older rows that are not exactly at local midnight.
+     */
+    public void findPotentialDuplicates(DuplicateDetector.Criteria criteria,
+                                        Callback<List<TransactionWithDetails>> callback) {
+        runAsync(() -> {
+            long fromDate = criteria.date;
+            long toDate = DateUtils.endOfDay(DateUtils.toLocalDate(criteria.date));
+            List<TransactionWithDetails> candidates = database.transactionDao()
+                    .findDuplicateCandidates(criteria.type, criteria.amountMinor,
+                            criteria.accountId, criteria.currency, criteria.categoryId,
+                            fromDate, toDate,
+                            criteria.excludeId > 0 ? criteria.excludeId : null);
+            List<TransactionWithDetails> matches = new ArrayList<>();
+            for (TransactionWithDetails candidate : candidates) {
+                if (DuplicateDetector.matches(criteria, candidate)) {
+                    matches.add(candidate);
+                    if (matches.size() >= DuplicateDetector.MAX_CANDIDATES) {
+                        break;
+                    }
+                }
+            }
+            return matches;
         }, callback);
     }
 

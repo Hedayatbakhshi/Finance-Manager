@@ -141,7 +141,7 @@ public final class Money {
     }
 
     /** Converts Persian/Arabic-Indic digits and separators to ASCII equivalents. */
-    private static String normalizeNumberCharacters(String value) {
+    static String normalizeNumberCharacters(String value) {
         StringBuilder normalized = new StringBuilder(value.length());
         for (int i = 0; i < value.length(); i++) {
             char c = value.charAt(i);
