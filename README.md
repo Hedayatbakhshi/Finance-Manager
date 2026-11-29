@@ -33,7 +33,7 @@ currency alongside USD, PKR and other ISO codes.
 
 ## Contents
 
-[Screenshots](#screenshots) · [Highlights](#highlights) · [Getting started](#getting-started) · [Features](#features) · [Architecture](#architecture) · [Money rules](#money-and-currency-rules) · [Privacy](#privacy-and-security) · [Database](#database-and-migrations) · [Tests](#tests) · [Backups](#backup-format) · [Limitations](#known-limitations)
+[Screenshots](#screenshots) · [Highlights](#highlights) · [Getting started](#getting-started) · [Features](#features) · [Architecture](#architecture) · [Money rules](#money-and-currency-rules) · [Privacy](#privacy-and-security) · [Database](#database-and-migrations) · [Tests](#tests) · [Backups](#backup-format) · [Limitations](#known-limitations) · [License](#license)
 
 ## Highlights
 
@@ -443,3 +443,8 @@ on a Persian/RTL emulator with AFN confirmed the dashboard quick action
 expense list header (`۰ تراکنش · ؋۰٫۰۰`).
 
 </details>
+
+## License
+
+Released under the [MIT License](LICENSE). See [LICENSE](LICENSE) for the full
+text.
