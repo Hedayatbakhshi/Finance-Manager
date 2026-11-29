@@ -21,6 +21,7 @@ import com.financemanager.app.data.entity.Category;
 import com.financemanager.app.data.entity.TransactionEntity;
 import com.financemanager.app.databinding.FragmentTransactionEditorBinding;
 import com.financemanager.app.models.TransactionType;
+import com.financemanager.app.models.TransactionWithDetails;
 import com.financemanager.app.security.SettingsRepository;
 import com.financemanager.app.ui.common.Labels;
 import com.financemanager.app.ui.common.PickerBottomSheet;
@@ -28,6 +29,7 @@ import com.financemanager.app.ui.common.PickerItem;
 import com.financemanager.app.ui.common.UiUtils;
 import com.financemanager.app.ui.common.ViewModelFactory;
 import com.financemanager.app.utils.DateUtils;
+import com.financemanager.app.utils.DuplicateDetector;
 import com.financemanager.app.utils.Icons;
 import com.financemanager.app.utils.Money;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -149,7 +151,7 @@ public class TransactionEditorFragment extends Fragment {
             accounts.clear();
             accounts.addAll(value);
             if (accounts.isEmpty()) {
-                binding.save.setEnabled(false);
+                setSaveBusy(true);
                 UiUtils.confirm(requireContext(), getString(R.string.empty_accounts_title),
                         getString(R.string.no_accounts_for_transaction),
                         getString(R.string.no_accounts_cta),
@@ -157,7 +159,7 @@ public class TransactionEditorFragment extends Fragment {
                                 .navigate(R.id.accountEditor, new Bundle()));
                 return;
             }
-            binding.save.setEnabled(true);
+            setSaveBusy(viewModel.isSaveBusy());
             boolean accountMissing = true;
             for (Account account : accounts) {
                 if (account.id == viewModel.selectedAccountId) {
@@ -214,6 +216,9 @@ public class TransactionEditorFragment extends Fragment {
                 Toast.makeText(requireContext(), R.string.error_generic, Toast.LENGTH_SHORT).show();
             }
         });
+        viewModel.getSaveEvent().observe(getViewLifecycleOwner(), this::handleSaveEvent);
+        viewModel.getSaveResult().observe(getViewLifecycleOwner(), this::handleSaveResult);
+        setSaveBusy(viewModel.isSaveBusy());
 
         if (!viewModel.isEditing()) {
             binding.amountInput.requestFocus();
@@ -377,21 +382,110 @@ public class TransactionEditorFragment extends Fragment {
     }
 
     private void save() {
-        if (validateInputs()) {
-            persist(false);
+        if (!validateInputs()) {
+            return;
+        }
+        if (beginSave(false)) {
+            setSaveBusy(true);
+        }
+    }
+
+    /** Captures one consistent snapshot of the form for both the check and the final write. */
+    private boolean beginSave(boolean copy) {
+        String title = binding.titleInput.getText() == null ? ""
+                : binding.titleInput.getText().toString().trim();
+        String amountText = binding.amountInput.getText() == null ? ""
+                : binding.amountInput.getText().toString();
+        String description = binding.descriptionInput.getText() == null ? ""
+                : binding.descriptionInput.getText().toString().trim();
+        String notes = binding.notesInput.getText() == null ? ""
+                : binding.notesInput.getText().toString().trim();
+        Account account = findAccount(viewModel.selectedAccountId);
+        String currency = account != null ? account.currency : settings.getCurrency();
+        return viewModel.beginSave(title, amountText, description, notes, currency, copy);
+    }
+
+    /** Every write entry point (Save and Copy) goes through this one busy controller. */
+    private void setSaveBusy(boolean busy) {
+        if (binding == null) {
+            return;
+        }
+        binding.save.setEnabled(!busy && !accounts.isEmpty());
+        binding.duplicate.setEnabled(!busy);
+    }
+
+    private void handleSaveEvent(TransactionEditorViewModel.SaveEvent event) {
+        if (!isAdded() || binding == null || !viewModel.shouldHandle(event)) {
+            return; // stale event, already resolved, or no valid view yet
+        }
+        if (event.decision == DuplicateDetector.Decision.SAVE) {
+            // shouldPersist(SAVE, false) is true: no warning, save the snapshot once.
+            viewModel.resolvePending(false);
+        } else {
+            showDuplicateWarning(event);
+        }
+    }
+
+    /** Non-blocking warning; the pending decision stays in the ViewModel until a button is used. */
+    private void showDuplicateWarning(TransactionEditorViewModel.SaveEvent event) {
+        if (!isAdded() || binding == null) {
+            return;
+        }
+        List<TransactionWithDetails> matches = event.matches;
+        StringBuilder details = new StringBuilder();
+        int shown = Math.min(DuplicateDetector.PREVIEW_LIMIT, matches.size());
+        for (int i = 0; i < shown; i++) {
+            TransactionWithDetails item = matches.get(i);
+            String label = item.transaction.title == null
+                    || item.transaction.title.trim().isEmpty()
+                    ? getString(R.string.untitled_transaction) : item.transaction.title.trim();
+            if (details.length() > 0) {
+                details.append('\n');
+            }
+            details.append(getString(R.string.duplicate_warning_entry,
+                    DateUtils.formatDay(item.transaction.date), label,
+                    Money.format(item.transaction.amountMinor, item.accountCurrency)));
+        }
+        if (matches.size() > shown) {
+            details.append('\n').append(getString(R.string.duplicate_warning_more,
+                    matches.size() - shown));
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.duplicate_warning_title)
+                .setMessage(getString(R.string.duplicate_warning_message, details.toString()))
+                .setNegativeButton(R.string.cancel, (dialog, which) -> viewModel.resolvePending(false))
+                .setPositiveButton(R.string.duplicate_save_anyway,
+                        (dialog, which) -> viewModel.resolvePending(true))
+                .show();
+    }
+
+    private void handleSaveResult(TransactionEditorViewModel.SaveResult result) {
+        if (!isAdded() || binding == null || !viewModel.consumeResult(result)) {
+            return;
+        }
+        if (result.success) {
+            Toast.makeText(requireContext(), R.string.transaction_saved, Toast.LENGTH_SHORT).show();
+            NavHostFragment.findNavController(this).navigateUp();
+        } else {
+            UiUtils.snackbar(binding.getRoot(), result.message);
+            // The ViewModel already released the guard; unlock the UI so the user can retry.
+            setSaveBusy(false);
         }
     }
 
     private void confirmDuplicate() {
-        if (!viewModel.isEditing() || !validateInputs()) {
+        if (!viewModel.isEditing() || !validateInputs() || viewModel.isSaveBusy()) {
             return;
         }
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.duplicate_transaction_title)
                 .setMessage(R.string.duplicate_transaction_message)
                 .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.duplicate_transaction,
-                        (dialog, which) -> persist(true))
+                .setPositiveButton(R.string.duplicate_transaction, (dialog, which) -> {
+                    if (beginSave(true)) {
+                        setSaveBusy(true);
+                    }
+                })
                 .show();
     }
 
@@ -433,47 +527,6 @@ public class TransactionEditorFragment extends Fragment {
             }
         }
         return valid;
-    }
-
-    private void persist(boolean copy) {
-        binding.save.setEnabled(false);
-        binding.duplicate.setEnabled(false);
-        String title = binding.titleInput.getText() == null ? ""
-                : binding.titleInput.getText().toString().trim();
-        String amountText = binding.amountInput.getText() == null ? ""
-                : binding.amountInput.getText().toString();
-        String description = binding.descriptionInput.getText() == null ? ""
-                : binding.descriptionInput.getText().toString();
-        String notes = binding.notesInput.getText() == null ? ""
-                : binding.notesInput.getText().toString();
-        FinanceRepository.Callback<Long> callback = new FinanceRepository.Callback<Long>() {
-            @Override
-            public void onSuccess(Long value) {
-                if (binding == null) {
-                    return;
-                }
-                binding.save.setEnabled(true);
-                binding.duplicate.setEnabled(true);
-                Toast.makeText(requireContext(), R.string.transaction_saved,
-                        Toast.LENGTH_SHORT).show();
-                NavHostFragment.findNavController(TransactionEditorFragment.this).navigateUp();
-            }
-
-            @Override
-            public void onError(String message) {
-                if (binding == null) {
-                    return;
-                }
-                binding.save.setEnabled(true);
-                binding.duplicate.setEnabled(true);
-                UiUtils.snackbar(binding.getRoot(), message);
-            }
-        };
-        if (copy) {
-            viewModel.saveCopy(title, amountText, description, notes, callback);
-        } else {
-            viewModel.save(title, amountText, description, notes, callback);
-        }
     }
 
     private void confirmDelete() {
