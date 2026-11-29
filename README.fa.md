@@ -1,6 +1,22 @@
+<div align="center">
+  <img src="docs/images/logo.png" alt="آرم مدیر مالی" width="200">
+  <p><strong>مدیریت مالی شخصی و محلی برای اندروید</strong></p>
+</div>
+
 # مدیر مالی
 
-[English](README.md) | **فارسی**
+<p align="center">
+  <img src="https://img.shields.io/github/actions/workflow/status/Hedayatbakhshi/Finance-Manager/android.yml?branch=main&label=CI&logo=github&logoColor=white" alt="وضعیت CI">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="اندروید ۸ به بالا">
+  <img src="https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white" alt="جاوا ۱۷">
+  <img src="https://img.shields.io/badge/Material%203-6750A4" alt="Material Design 3">
+  <img src="https://img.shields.io/badge/Offline--first-success" alt="آفلاین">
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="پروانهٔ MIT">
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> | <strong>فارسی</strong>
+</p>
 
 یک برنامهٔ مدیریت مالی شخصی با رویکرد محلی (local-first) برای اندروید که با
 **Java + XML** و Material Design 3 نوشته شده است. این برنامه حساب‌ها، درآمد،
@@ -12,6 +28,16 @@ Room/SQLite می‌مانند — هیچ حساب کاربری، سرویس اب
 برنامه از انگلیسی و فارسی (شامل چیدمان راست‌به‌چپ) پشتیبانی می‌کند و پول با
 واحدهای خرد صحیح و تجزیهٔ `BigDecimal` مدیریت می‌شود. واحد پول افغانی (AFN)
 در کنار USD، PKR و سایر کدهای ISO یک ارز درجه‌یک است.
+
+## نکات برجسته
+
+| 💵 **دفتر کامل** | 📊 **بینش‌ها** |
+| --- | --- |
+| حساب‌ها، درآمد، هزینه، انتقال، بودجه، اهداف و پرداخت‌های تکرارشونده | نمودار خرج، گزارش‌ها، روند ماهانه و تفکیک هزینه‌های خانوار |
+
+| 🔐 **حریم خصوصی** | 🌍 **دوزبانه** |
+| --- | --- |
+| فقط آفلاین، قفل اختیاری با PIN/زیست‌سنجی و پشتیبان رمزنگاری‌شدهٔ AES-256-GCM | انگلیسی و فارسی با پشتیبانی کامل از RTL؛ افغانی یک ارز درجه‌یک است |
 
 ## پیش‌نیازها
 
@@ -47,7 +73,8 @@ Android SDK Platform 37 را از طریق SDK Manager در Android Studio نص�
 
 APK دیباگ حدود ۱۱ مگابایت است و با کلید دیباگ امضا می‌شود.
 
-### امضای نسخهٔ انتشار
+<details>
+<summary><strong>امضای نسخهٔ انتشار</strong> — تنظیم کلید، ساخت و بررسی</summary>
 
 یک کلید انتشار محلی و اطلاعات آن از قبل تنظیم شده است:
 
@@ -85,10 +112,12 @@ $ANDROID_HOME/build-tools/37.0.0/apksigner verify --print-certs \
 
 پس از در دسترس بودن وابستگی‌های lint، `assembleRelease` معمولی را اجرا کنید.
 
+</details>
+
 ## امکانات
 
-کارهای برنامه‌ریزی‌شده و قابلیت‌های پیشنهادی در
-[ROADMAP.md](ROADMAP.md) آمده است.
+> [!TIP]
+> کارهای برنامه‌ریزی‌شده و قابلیت‌های پیشنهادی در [ROADMAP.md](ROADMAP.md) آمده است.
 
 ### امور مالی روزمره
 
@@ -175,6 +204,9 @@ MVVM با تزریق وابستگی دستی، یک Activity و قطعه‌ها�
 ViewModelها `LiveData` را ارائه می‌دهند؛ همهٔ دسترسی‌های Room روی یک
 `ExecutorService` مشترک اجرا می‌شوند و نتایج به رشتهٔ اصلی برگردانده می‌شوند.
 
+<details>
+<summary>ساختار پروژه</summary>
+
 ```
 app/src/main/java/com/financemanager/app/
 ├── FinanceManagerApp.java        Application, owns AppContainer
@@ -201,6 +233,8 @@ app/src/main/java/com/financemanager/app/
 └── utils/                         Money, DateUtils، ورود/صدور CSV، BackupCrypto،
                                    نویسنده‌های پشتیبان/گزارش، DataEraser
 ```
+
+</details>
 
 Room تنها منبع حقیقت است. هیچ دادهٔ مالی جعلی یا سخت‌کدشده وجود ندارد: اولین
 اجرا فقط دسته‌بندی‌های پیش‌فرض و یک حساب نقدی را با ارز پیش‌فرض تنظیم‌شده و
@@ -254,6 +288,9 @@ Room تنها منبع حقیقت است. هیچ دادهٔ مالی جعلی ی
 صادر شده است. برای جدول‌ها، ستون‌ها، کلیدها و رفتار حذف به
 [docs/DATABASE.md](docs/DATABASE.md) مراجعه کنید.
 
+<details>
+<summary>جزئیات مهاجرت‌ها</summary>
+
 `Migration1To2` یک مهاجرت واقعی و غیرمخرب است. `households`،
 `household_members` و `household_categories` را اضافه می‌کند و `transactions`
 و `recurring_transactions` را با کلیدهای خارجی قابل‌تهی `household_id`،
@@ -269,6 +306,8 @@ Room تنها منبع حقیقت است. هیچ دادهٔ مالی جعلی ی
 `Migration3To4` ارز را به بودجه‌ها و هدف‌های پس‌انداز اضافه می‌کند. ارز
 رکوردهای قدیمی در نخستین اجرا از ارز پیش‌فرض فعلی گرفته می‌شود، چون نسخه‌های
 پیشین آن را ذخیره نمی‌کردند. رکوردهای جدید با تغییر ارز پیش‌فرض تغییر نمی‌کنند.
+
+</details>
 
 ## آزمون‌ها
 
@@ -366,6 +405,9 @@ AES-256-GCM (شامل برچسب احراز اصالت) می‌آید. بازی�
 
 ## یادداشت‌های راستی‌آزمایی
 
+<details>
+<summary>نتایج ساخت و آزمون</summary>
+
 آخرین ساخت از `:app:assembleDebug --offline`،
 `:app:testDebugUnitTest --offline` (۵۱ آزمون، شامل `BackupCryptoTest` و
 `CsvImportParserTest` جدید) و `:app:assembleRelease --offline -x
@@ -374,3 +416,5 @@ lintVitalRelease` با R8 فعال گذشت. اجراهای پیشین ابزا�
 دستگاه آزموده نشده‌اند. بررسی‌های دستی روی شبیه‌ساز فارسی/RTL با AFN اقدام سریع
 داشبورد (`مصرف هزینه`)، نمایه‌های خانوار، مقادیر بودجه/باقی‌ماندهٔ AFN و
 سرصفحهٔ فهرست هزینه‌های خانوار (`۰ تراکنش · ؋۰٫۰۰`) را تأیید کردند.
+
+</details>

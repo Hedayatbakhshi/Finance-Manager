@@ -1,16 +1,49 @@
+<div align="center">
+  <img src="docs/images/logo.png" alt="Finance Manager logo" width="200">
+  <p><strong>Local-first personal finance for Android</strong></p>
+</div>
+
 # Finance Manager
 
-**English** | [فارسی](README.fa.md)
+<p align="center">
+  <img src="https://img.shields.io/github/actions/workflow/status/Hedayatbakhshi/Finance-Manager/android.yml?branch=main&label=CI&logo=github&logoColor=white" alt="CI status">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
+  <img src="https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white" alt="Java 17">
+  <img src="https://img.shields.io/badge/Material%203-6750A4" alt="Material Design 3">
+  <img src="https://img.shields.io/badge/Offline--first-success" alt="Offline-first">
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License">
+</p>
+
+<p align="center">
+  <strong>English</strong> | <a href="README.fa.md">فارسی</a>
+</p>
 
 A local-first personal finance app for Android, written in **Java + XML** with
 Material Design 3. It tracks accounts, income, expenses, transfers, budgets,
-recurring payments, savings goals, household expenses and reports. Data stays on
-the device in a Room/SQLite database — there is no account, cloud service,
-network API, exchange-rate feed or bundled sample data.
+recurring payments, savings goals, household expenses and reports.
+
+> [!NOTE]
+> **Everything stays on your device.** Room/SQLite is the only source of truth —
+> no account, cloud service, network API, exchange-rate feed, analytics or
+> bundled sample data. The app works fully offline.
 
 The app supports English and Persian (including RTL layout), and money is
 handled in integer minor units with `BigDecimal` parsing. AFN is a first-class
 currency alongside USD, PKR and other ISO codes.
+
+## Contents
+
+[Screenshots](#screenshots) · [Highlights](#highlights) · [Getting started](#getting-started) · [Features](#features) · [Architecture](#architecture) · [Money rules](#money-and-currency-rules) · [Privacy](#privacy-and-security) · [Database](#database-and-migrations) · [Tests](#tests) · [Backups](#backup-format) · [Limitations](#known-limitations)
+
+## Highlights
+
+| 💵 **Full ledger** | 📊 **Insights** |
+| --- | --- |
+| Accounts, income, expenses, transfers, budgets, goals and recurring payments | Spending charts, reports, monthly trends and household expense breakdowns |
+
+| 🔐 **Private by design** | 🌍 **Bilingual** |
+| --- | --- |
+| Offline-only, optional PIN/biometric lock and AES-256-GCM encrypted backups | English and Persian with full RTL support; AFN is a first-class currency |
 
 ## Screenshots
 
@@ -28,7 +61,9 @@ Captured on device in Persian (RTL), light theme.
 | --- | --- | --- |
 | <img src="finance%20screenshots/settings-persian.png" width="160" alt="Settings screen in Persian"> | <img src="finance%20screenshots/accent-color-dialog-persian.png" width="160" alt="Accent color picker in Persian"> | <img src="finance%20screenshots/about-persian.png" width="160" alt="About screen in Persian"> |
 
-## Requirements
+## Getting started
+
+### Requirements
 
 | Tool | Version used |
 | --- | --- |
@@ -43,7 +78,7 @@ Install Android SDK Platform 37 through Android Studio's SDK Manager. The
 project uses `local.properties` (`sdk.dir=...`) like any standard Android
 project; Android Studio generates it if absent.
 
-## Build and run
+### Build and run
 
 ```bash
 # Debug APK -> app/build/outputs/apk/debug/app-debug.apk
@@ -62,7 +97,8 @@ On a machine without network access, add `--offline`:
 
 The debug APK is ~11 MB and is signed with the debug keystore.
 
-### Release signing
+<details>
+<summary><strong>Release signing</strong> — keystore setup, build and verification</summary>
 
 A local release keystore and its credentials are already set up:
 
@@ -99,10 +135,12 @@ slow or offline connection, package without vital lint:
 
 Run the normal `assembleRelease` once the lint dependencies are available.
 
+</details>
+
 ## Features
 
-Planned work and researched feature candidates are tracked in
-[ROADMAP.md](ROADMAP.md).
+> [!TIP]
+> Planned work and researched feature candidates are tracked in [ROADMAP.md](ROADMAP.md).
 
 ### Everyday finance
 
@@ -189,6 +227,9 @@ MVVM with manual dependency injection, one Activity and Navigation Component
 fragments. ViewModels expose `LiveData`; all Room access runs on a shared
 `ExecutorService`, with results posted back to the main thread.
 
+<details>
+<summary>Project structure</summary>
+
 ```
 app/src/main/java/com/financemanager/app/
 ├── FinanceManagerApp.java        Application, owns AppContainer
@@ -215,6 +256,8 @@ app/src/main/java/com/financemanager/app/
 └── utils/                         Money, DateUtils, CSV import/export, BackupCrypto,
                                    backup/report writers, DataEraser
 ```
+
+</details>
 
 Room is the only source of truth. There is no fake or hardcoded financial data:
 first launch seeds only default categories and one cash account, using the
@@ -267,6 +310,9 @@ Room schema version 4 is exported to
 See [docs/DATABASE.md](docs/DATABASE.md) for tables, columns, keys and
 deletion behaviour.
 
+<details>
+<summary>Migration details</summary>
+
 `Migration1To2` is a real, non-destructive migration. It adds `households`,
 `household_members` and `household_categories`, and rebuilds `transactions` and
 `recurring_transactions` with nullable `household_id`, `household_category_id`
@@ -282,6 +328,8 @@ must ship a similar migration.
 did not retain their currency, so the migration marks them unknown and the app
 assigns the current default currency once on startup. New records keep their
 currency if the app default changes later.
+
+</details>
 
 ## Tests
 
@@ -346,9 +394,6 @@ expenses, all written through the Storage Access Framework. The transaction CSV
 can be imported again from **Backup & restore → Import transactions**; import is
 additive, so importing the same file twice duplicates rows.
 
-Separate CSV exports are available for transactions, reports and household
-expenses; all are written through the Storage Access Framework.
-
 ## Known limitations
 
 - No currency conversion or exchange rates; totals intentionally exclude
@@ -384,6 +429,9 @@ expenses; all are written through the Storage Access Framework.
 
 ## Verification notes
 
+<details>
+<summary>Build and test results</summary>
+
 The latest build passed `:app:assembleDebug --offline`,
 `:app:testDebugUnitTest --offline` (51 tests, including the new
 `BackupCryptoTest` and `CsvImportParserTest`) and
@@ -393,3 +441,5 @@ new backup/import screens have not been exercised on a device yet. Manual checks
 on a Persian/RTL emulator with AFN confirmed the dashboard quick action
 (`مصرف هزینه`), household profiles, AFN budget/remaining values and the household
 expense list header (`۰ تراکنش · ؋۰٫۰۰`).
+
+</details>
