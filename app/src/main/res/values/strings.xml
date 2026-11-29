@@ -376,7 +376,7 @@
     <string name="your_name">Your name</string>
     <string name="your_name_hint">How should we greet you?</string>
     <string name="default_currency">Default currency</string>
-    <string name="default_currency_summary">Used for new accounts and totals</string>
+    <string name="default_currency_summary">Used for new accounts, budgets and goals. Unused zero-balance accounts update when changed.</string>
     <string name="currency_note">Accounts keep their own currency. Totals only combine accounts in your default currency.</string>
     <string name="custom_currency">Custom currency code</string>
     <string name="custom_currency_hint">e.g. CAD</string>

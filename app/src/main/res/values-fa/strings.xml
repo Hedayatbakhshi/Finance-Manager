@@ -376,7 +376,7 @@
     <string name="your_name">نام شما</string>
     <string name="your_name_hint">چطور شما را صدا کنیم؟</string>
     <string name="default_currency">واحد پول پیش‌فرض</string>
-    <string name="default_currency_summary">برای حساب‌های جدید و مجموع‌ها</string>
+    <string name="default_currency_summary">برای حساب‌ها، بودجه‌ها و هدف‌های جدید؛ حساب‌های استفاده‌نشده با موجودی صفر نیز به‌روز می‌شوند.</string>
     <string name="currency_note">هر حساب واحد پول خودش را دارد. مجموع‌ها فقط حساب‌های هم‌واحد با واحد پول پیش‌فرض را شامل می‌شوند.</string>
     <string name="custom_currency">کد واحد پول دلخواه</string>
     <string name="custom_currency_hint">مثلاً CAD</string>

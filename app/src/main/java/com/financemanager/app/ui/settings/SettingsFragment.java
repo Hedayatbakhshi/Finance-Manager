@@ -388,9 +388,14 @@ public class SettingsFragment extends Fragment {
 
     private void pickCurrency() {
         CurrencyPicker.show(requireContext(), settings.getCurrency(), code -> {
+            String previousCurrency = settings.getCurrency();
             settings.setCurrency(code);
             render();
-            ((MainActivity) requireActivity()).refreshAfterCurrencyChange();
+            repository.updateCurrencyForUnusedAccounts(previousCurrency, code, () -> {
+                if (isAdded()) {
+                    ((MainActivity) requireActivity()).refreshAfterCurrencyChange();
+                }
+            });
         });
     }
 
