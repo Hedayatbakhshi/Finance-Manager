@@ -403,6 +403,8 @@
     <string name="biometric_not_available">احراز هویت زیست‌سنجی روی این دستگاه در دسترس نیست.</string>
     <string name="biometric_not_enrolled">ابتدا در تنظیمات دستگاه اثر انگشت یا باز کردن با چهره را فعال کنید.</string>
     <string name="hide_balance_summary">مبلغ‌ها در صفحه اصلی پنهان می‌شوند تا زمانی که نمایش دهید</string>
+    <string name="swipe_navigation">جابجایی بین صفحه‌ها با کشیدن</string>
+    <string name="swipe_navigation_summary">در صفحه‌های اصلی به چپ یا راست بکشید تا زبانه عوض شود</string>
     <string name="auto_lock">قفل خودکار</string>
     <string name="auto_lock_summary">پس از رفتن برنامه به پس‌زمینه قفل شود</string>
     <string name="auto_lock_immediately">فوری</string>
@@ -570,6 +572,17 @@
     <string name="duplicate_transaction">تکرار تراکنش</string>
     <string name="duplicate_transaction_title">یک نسخه ذخیره شود؟</string>
     <string name="duplicate_transaction_message">تراکنشی جدید با همین جزئیات ذخیره می‌شود. تراکنش اصلی بدون تغییر می‌ماند.</string>
+    <string name="use_template">استفاده از الگو</string>
+    <string name="save_template">ذخیره به‌عنوان الگو</string>
+    <string name="template_name">نام الگو</string>
+    <string name="templates_empty">هنوز الگویی برای تراکنش ندارید.</string>
+    <string name="template_transfer_unavailable">برای انتقال وجه نمی‌توان الگو ذخیره کرد.</string>
+    <string name="template_name_required">نام الگو را وارد کنید.</string>
+    <string name="template_saved">الگو ذخیره شد</string>
+    <string name="template_deleted">الگو حذف شد</string>
+    <string name="template_limit">حداکثر می‌توانید ۲۰ الگو ذخیره کنید.</string>
+    <string name="delete_template_title">حذف الگو؟</string>
+    <string name="delete_template_message">«%1$s» حذف شود؟ این کار روی تراکنش‌های ذخیره‌شده اثری ندارد.</string>
     <string name="budget_saved">بودجه ذخیره شد</string>
     <string name="goal_saved">هدف پس‌انداز ذخیره شد</string>
     <string name="recurring_saved">تراکنش تکراری ذخیره شد</string>

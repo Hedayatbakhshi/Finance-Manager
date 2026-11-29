@@ -34,7 +34,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Backup format (version 2) is a single document containing every record. It can
+ * Backup format (version 3) is a single document containing every record. It can
  * be written as plain JSON or wrapped in a password-encrypted envelope (see
  * {@link BackupCrypto}); encrypted files are detected automatically on restore.
  *
@@ -46,7 +46,7 @@ import java.util.Map;
 public class BackupManager {
 
     private static final String TAG = "BackupManager";
-    public static final int FORMAT_VERSION = 2;
+    public static final int FORMAT_VERSION = 3;
 
     /** Restore failed because the file is encrypted and no password was supplied. */
     public static final String ERROR_PASSWORD_REQUIRED = "PASSWORD_REQUIRED";
@@ -237,6 +237,7 @@ public class BackupManager {
             item.put("name", budget.name);
             item.put("category_id", budget.categoryId);
             item.put("amount_minor", budget.amountMinor);
+            item.put("currency", budget.currency);
             item.put("start_date", budget.startDate);
             item.put("end_date", budget.endDate);
             item.put("rollover", budget.rollover);
@@ -251,6 +252,7 @@ public class BackupManager {
             item.put("name", goal.name);
             item.put("target_minor", goal.targetMinor);
             item.put("current_minor", goal.currentMinor);
+            item.put("currency", goal.currency);
             item.put("target_date", goal.targetDate);
             item.put("description", goal.description);
             item.put("icon", goal.icon);
@@ -535,6 +537,7 @@ public class BackupManager {
                 budget.name = item.optString("name", "Restored budget");
                 budget.categoryId = categoryId;
                 budget.amountMinor = item.optLong("amount_minor", 0);
+                budget.currency = restoreCurrency(item.optString("currency", ""));
                 budget.startDate = item.optLong("start_date", 0);
                 budget.endDate = item.optLong("end_date", 0);
                 budget.rollover = item.optBoolean("rollover", false);
@@ -556,6 +559,7 @@ public class BackupManager {
                 goal.name = item.optString("name", "Restored goal");
                 goal.targetMinor = item.optLong("target_minor", 0);
                 goal.currentMinor = item.optLong("current_minor", 0);
+                goal.currency = restoreCurrency(item.optString("currency", ""));
                 goal.targetDate = item.optLong("target_date", 0);
                 goal.description = item.optString("description", "");
                 goal.icon = item.optString("icon", "goal_target");
@@ -585,6 +589,15 @@ public class BackupManager {
             return null;
         }
         return map.get(oldId);
+    }
+
+    private String restoreCurrency(String value) {
+        String code = value == null ? "" : value.trim().toUpperCase(java.util.Locale.ROOT);
+        if (!Money.isValidCurrencyCode(code) || "XXX".equals(code)) {
+            code = context.getSharedPreferences("finance_settings", Context.MODE_PRIVATE)
+                    .getString("default_currency", "USD");
+        }
+        return Money.isValidCurrencyCode(code) ? code : "USD";
     }
 
     /** Household links are optional and absent from backups made before version 2. */

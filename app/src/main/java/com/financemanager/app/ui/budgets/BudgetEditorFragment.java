@@ -61,9 +61,8 @@ public class BudgetEditorFragment extends Fragment {
                 ? R.string.edit_budget : R.string.new_budget);
         binding.toolbar.setNavigationOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigateUp());
-        binding.currencySymbol.setText(Money.symbol(
-                ((FinanceManagerApp) requireActivity().getApplication())
-                        .container().settings().getCurrency()));
+        renderCurrency(((FinanceManagerApp) requireActivity().getApplication())
+                .container().settings().getCurrency());
         binding.categoryField.fieldLabel.setText(R.string.category);
         binding.categoryField.fieldRoot.setOnClickListener(v -> openCategoryPicker());
         binding.startDate.setOnClickListener(v -> pickDate(true));
@@ -112,6 +111,7 @@ public class BudgetEditorFragment extends Fragment {
             filled = true;
             binding.nameInput.setText(budget.name);
             binding.amountInput.setText(Money.toInput(budget.amountMinor));
+            renderCurrency(budget.currency);
             binding.rolloverSwitch.setChecked(budget.rollover);
             renderDates();
             renderCategory();
@@ -137,6 +137,10 @@ public class BudgetEditorFragment extends Fragment {
                 + DateUtils.formatShortDay(viewModel.startDate));
         binding.endDate.setText(getString(R.string.budget_end_date) + ": "
                 + DateUtils.formatShortDay(viewModel.endDate));
+    }
+
+    private void renderCurrency(String currency) {
+        binding.currencySymbol.setText(Money.symbol(currency));
     }
 
     private void renderCategory() {

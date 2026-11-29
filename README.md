@@ -111,6 +111,8 @@ Planned work and researched feature candidates are tracked in
   empty/loading states, a weekly/monthly chart toggle and quick actions.
 - **Transactions** — income, expense and transfer entries; search; filters by
   type, category, account and date range; edit, duplicate and delete with undo.
+  Save reusable income or expense templates and apply them to a new entry; a
+  template only prefills the editor and never creates a transaction by itself.
   A transfer is one row
   moving money between two accounts, never counted as income or expense.
 - **Accounts** — cash, bank, savings, credit and wallet accounts, each with its
@@ -129,7 +131,8 @@ Planned work and researched feature candidates are tracked in
   category breakdown with pie chart and monthly trend bar chart.
 - **Settings** — display name, default currency, light/dark/system theme,
   four accent palettes (Blue, Emerald, Violet, Amber) that apply to both
-  themes, language (English/Persian), hide balances, app lock (PIN + optional
+  themes, language (English/Persian), hide balances, swipe navigation toggle,
+  app lock (PIN + optional
   biometrics) with PIN change, screenshot blocking, auto-lock delay, notification
   toggles, backup/restore and destructive-data confirmation.
 
@@ -195,9 +198,10 @@ app/src/main/java/com/financemanager/app/
 ├── data/
 │   ├── entity/                    10 Room entities, including households
 │   ├── dao/                       DAOs (LiveData and synchronous queries)
-│   ├── FinanceDatabase.java       Room database, schema v3
+│   ├── FinanceDatabase.java       Room database, schema v4
 │   ├── Migration1To2.java         non-destructive v1 -> v2 migration
 │   ├── Migration2To3.java         non-destructive v2 -> v3 migration
+│   ├── Migration3To4.java         non-destructive v3 -> v4 migration
 │   ├── FinanceRepository.java     single data facade used by ViewModels
 │   └── Converters.java            enum <-> TEXT converters
 ├── models/                        enums, query projections, HouseholdTotals
@@ -260,9 +264,9 @@ configured default currency with a zero opening balance.
 
 ## Database and migrations
 
-Room schema version 3 is exported to
-`app/schemas/com.financemanager.app.data.FinanceDatabase/1.json`, `2.json` and
-`3.json`. See [docs/DATABASE.md](docs/DATABASE.md) for tables, columns, keys and
+Room schema version 4 is exported to
+`app/schemas/com.financemanager.app.data.FinanceDatabase/1.json` through `4.json`.
+See [docs/DATABASE.md](docs/DATABASE.md) for tables, columns, keys and
 deletion behaviour.
 
 `Migration1To2` is a real, non-destructive migration. It adds `households`,
@@ -275,6 +279,11 @@ every existing row unchanged.
 `DEFAULT 0`, so existing budgets keep their exact limits and no data is
 rewritten. Destructive migrations are not enabled; any future schema change
 must ship a similar migration.
+
+`Migration3To4` adds a currency code to budgets and savings goals. Older records
+did not retain their currency, so the migration marks them unknown and the app
+assigns the current default currency once on startup. New records keep their
+currency if the app default changes later.
 
 ## Tests
 
@@ -314,8 +323,9 @@ To run a single class, add `-e class com.financemanager.app.SmokeTest` (or
 ## Backup format
 
 A plain backup (`finance-manager-backup-YYYY-MM-DD.json`) is a single JSON
-document with a `format` marker, `version: 2`, app version, export timestamp and
-arrays for accounts, categories, transactions, budgets, savings goals, recurring
+document with a `format` marker, `version: 3`, app version, export timestamp and
+arrays for accounts, categories, transactions, budgets (including currency),
+savings goals (including currency), recurring
 transactions, households, household members and household categories. Each
 record keeps the same field names as the database columns. Version 1 backups
 remain restorable; their household arrays are simply absent.
@@ -352,6 +362,8 @@ expenses; all are written through the Storage Access Framework.
   cannot attach one. Receipts are stored only on the device and are not backed
   up, encrypted or otherwise. Backups made before version 2 contain no household
   profiles.
+- Transaction templates are stored in local app preferences and are not included
+  in JSON backups.
 - Budget rollover uses one adjacent predecessor only: the previous budget for
   the same category must end exactly the day before the current one starts, and
   its own rolled-over amount is not compounded.

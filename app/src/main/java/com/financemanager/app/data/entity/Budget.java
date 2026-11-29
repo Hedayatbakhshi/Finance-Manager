@@ -28,6 +28,11 @@ public class Budget {
     @ColumnInfo(name = "amount_minor")
     public long amountMinor;
 
+    /** Currency of this budget's limit, fixed when the budget is created. */
+    @NonNull
+    @ColumnInfo(name = "currency", defaultValue = "'XXX'")
+    public String currency = "XXX";
+
     /** Local midnight timestamp of the first day (inclusive). */
     @ColumnInfo(name = "start_date")
     public long startDate;

@@ -81,7 +81,8 @@ public final class Money {
     /** Currency symbol for display, falling back to the code for unknown currencies. */
     public static String symbol(@Nullable String currencyCode) {
         if (currencyCode == null || currencyCode.trim().isEmpty()) {
-            return "$";
+            // Missing currency data must not be mislabeled as USD.
+            return "\u00A4 ";
         }
         String code = currencyCode.trim().toUpperCase(Locale.ROOT);
         if ("AFN".equals(code)) {

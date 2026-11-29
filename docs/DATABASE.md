@@ -100,6 +100,7 @@ aggregates but included in account balances.
 | `name` | TEXT | display name |
 | `category_id` | INTEGER | FK → `categories.id`, `ON DELETE CASCADE` |
 | `amount_minor` | INTEGER | limit in cents |
+| `currency` | TEXT | ISO currency code fixed when the budget is created |
 | `start_date` | INTEGER | period start, epoch ms |
 | `end_date` | INTEGER | period end, epoch ms |
 | `rollover` | INTEGER | boolean, `DEFAULT 0`; adds the unspent amount of the adjacent preceding budget |
@@ -107,7 +108,8 @@ aggregates but included in account balances.
 | `updated_at` | INTEGER | epoch ms |
 
 Indices: `category_id`, `start_date`. Spending is summed from `transactions`
-of type `EXPENSE` in the budget's category and date range.
+of type `EXPENSE` in the budget's category and date range, restricted to accounts
+using the budget's currency.
 
 ### `budget_alerts`
 
@@ -132,6 +134,7 @@ Unique index on `(budget_id, period_key, threshold)`.
 | `name` | TEXT | goal name |
 | `target_minor` | INTEGER | target amount in cents |
 | `current_minor` | INTEGER | saved amount in cents |
+| `currency` | TEXT | ISO currency code fixed when the goal is created |
 | `target_date` | INTEGER | target date, epoch ms |
 | `description` | TEXT | optional |
 | `icon` | TEXT | Material Symbol key |
@@ -188,6 +191,13 @@ Version 3 adds optional budget rollover via `Migration2To3`:
 - Carryover itself is not stored: `BudgetDao` derives it from the adjacent
   preceding budget for the same category, which is why editing or deleting a
   period immediately updates the next one.
+
+Version 4 adds `currency` to budgets and savings goals via `Migration3To4`.
+Legacy rows are marked `XXX` by the migration and assigned the app's current
+default currency on startup because older versions did not store their original
+currency. New and edited records retain their own currency when the app default
+changes. Budget spending and rollover are calculated only against accounts in
+the matching currency.
 
 The database builder does not call `fallbackToDestructiveMigration()`. Any
 future schema change must bump `version` and provide a `Migration` that

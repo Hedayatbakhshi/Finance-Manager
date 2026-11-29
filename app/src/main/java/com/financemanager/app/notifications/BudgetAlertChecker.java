@@ -33,11 +33,10 @@ public final class BudgetAlertChecker {
             return;
         }
         try {
-            String currency = settings.getCurrency();
             long today = DateUtils.todayStart();
-            List<BudgetWithProgress> budgets = database.budgetDao().getActiveOn(today, currency);
+            List<BudgetWithProgress> budgets = database.budgetDao().getActiveOn(today);
             for (BudgetWithProgress item : budgets) {
-                checkBudget(context, database, notifications, currency, item);
+                checkBudget(context, database, notifications, item.budget.currency, item);
             }
         } catch (Exception e) {
             Log.e(TAG, "Budget alert check failed", e);

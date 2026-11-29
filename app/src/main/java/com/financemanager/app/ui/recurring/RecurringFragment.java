@@ -15,14 +15,18 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.financemanager.app.R;
+import com.financemanager.app.FinanceManagerApp;
 import com.financemanager.app.adapters.RecurringAdapter;
 import com.financemanager.app.data.FinanceRepository;
+import com.financemanager.app.data.entity.Account;
 import com.financemanager.app.data.entity.RecurringTransaction;
 import com.financemanager.app.databinding.FragmentRecurringBinding;
 import com.financemanager.app.ui.common.UiUtils;
 import com.financemanager.app.ui.common.ViewModelFactory;
 
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 /** Manage recurring income, expenses and transfers. */
 public class RecurringFragment extends Fragment {
@@ -60,6 +64,15 @@ public class RecurringFragment extends Fragment {
         }, viewModel.getCurrency());
         binding.list.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.list.setAdapter(adapter);
+        FinanceManagerApp app = (FinanceManagerApp) requireActivity().getApplication();
+        app.container().repository().database().accountDao().observeAll()
+                .observe(getViewLifecycleOwner(), accounts -> {
+                    Map<Long, String> accountCurrencies = new HashMap<>();
+                    for (Account account : accounts) {
+                        accountCurrencies.put(account.id, account.currency);
+                    }
+                    adapter.setAccountCurrencies(accountCurrencies);
+                });
 
         binding.empty.emptyIcon.setImageResource(R.drawable.ic_action_repeat);
         binding.empty.emptyTitle.setText(R.string.empty_recurring_title);

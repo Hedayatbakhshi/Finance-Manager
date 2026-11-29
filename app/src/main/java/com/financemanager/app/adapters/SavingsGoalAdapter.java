@@ -52,6 +52,7 @@ public class SavingsGoalAdapter extends ListAdapter<SavingsGoal, SavingsGoalAdap
                     return oldItem.id == newItem.id && oldItem.name.equals(newItem.name)
                             && oldItem.targetMinor == newItem.targetMinor
                             && oldItem.currentMinor == newItem.currentMinor
+                            && oldItem.currency.equals(newItem.currency)
                             && oldItem.targetDate == newItem.targetDate
                             && oldItem.color.equals(newItem.color)
                             && oldItem.icon.equals(newItem.icon);
@@ -80,11 +81,13 @@ public class SavingsGoalAdapter extends ListAdapter<SavingsGoal, SavingsGoalAdap
 
         void bind(SavingsGoal goal) {
             android.content.Context context = binding.getRoot().getContext();
+            String goalCurrency = goal.currency == null || goal.currency.equals("XXX")
+                    ? currency : goal.currency;
             binding.name.setText(goal.name);
             int percent = Money.percent(goal.currentMinor, goal.targetMinor);
             binding.percent.setText(context.getString(R.string.goal_percent, percent));
-            binding.saved.setText(Money.format(goal.currentMinor, currency));
-            binding.target.setText("/ " + Money.format(goal.targetMinor, currency));
+            binding.saved.setText(Money.format(goal.currentMinor, goalCurrency));
+            binding.target.setText("/ " + Money.format(goal.targetMinor, goalCurrency));
             binding.progress.setProgress(percent);
             binding.progress.setIndicatorColor(UiUtils.parseColor(goal.color,
                     ContextCompat.getColor(context, R.color.success)));

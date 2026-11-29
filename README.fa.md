@@ -182,9 +182,10 @@ app/src/main/java/com/financemanager/app/
 ├── data/
 │   ├── entity/                    10 Room entities, including households
 │   ├── dao/                       DAOs (LiveData and synchronous queries)
-│   ├── FinanceDatabase.java       Room database, schema v3
+│   ├── FinanceDatabase.java       Room database, schema v4
 │   ├── Migration1To2.java         non-destructive v1 -> v2 migration
 │   ├── Migration2To3.java         non-destructive v2 -> v3 migration
+│   ├── Migration3To4.java         non-destructive v3 -> v4 migration
 │   ├── FinanceRepository.java     single data facade used by ViewModels
 │   └── Converters.java            enum <-> TEXT converters
 ├── models/                        enums, query projections, HouseholdTotals
@@ -248,9 +249,9 @@ Room تنها منبع حقیقت است. هیچ دادهٔ مالی جعلی ی
 
 ## پایگاه‌داده و مهاجرت‌ها
 
-نسخهٔ ۳ شِمای Room در
-`app/schemas/com.financemanager.app.data.FinanceDatabase/1.json`، `2.json` و
-`3.json` صادر شده است. برای جدول‌ها، ستون‌ها، کلیدها و رفتار حذف به
+نسخهٔ ۴ شِمای Room در
+`app/schemas/com.financemanager.app.data.FinanceDatabase/1.json` تا `4.json`
+صادر شده است. برای جدول‌ها، ستون‌ها، کلیدها و رفتار حذف به
 [docs/DATABASE.md](docs/DATABASE.md) مراجعه کنید.
 
 `Migration1To2` یک مهاجرت واقعی و غیرمخرب است. `households`،
@@ -264,6 +265,10 @@ Room تنها منبع حقیقت است. هیچ دادهٔ مالی جعلی ی
 می‌کند، بنابراین بودجه‌های موجود سقف دقیق خود را نگه می‌دارند و هیچ داده‌ای
 بازنویسی نمی‌شود. مهاجرت‌های مخرب فعال نیستند؛ هر تغییر شمای آینده باید
 مهاجرت مشابهی ارائه کند.
+
+`Migration3To4` ارز را به بودجه‌ها و هدف‌های پس‌انداز اضافه می‌کند. ارز
+رکوردهای قدیمی در نخستین اجرا از ارز پیش‌فرض فعلی گرفته می‌شود، چون نسخه‌های
+پیشین آن را ذخیره نمی‌کردند. رکوردهای جدید با تغییر ارز پیش‌فرض تغییر نمی‌کنند.
 
 ## آزمون‌ها
 
@@ -303,7 +308,7 @@ adb shell am instrument -w -r \
 ## قالب پشتیبان
 
 `finance-manager-backup.json` یک سند JSON واحد با نشانگر `format`،
-`version: 2`، نسخهٔ برنامه، زمان صادرات و آرایه‌هایی برای حساب‌ها،
+`version: 3`، نسخهٔ برنامه، زمان صادرات و آرایه‌هایی برای حساب‌ها،
 دسته‌بندی‌ها، تراکنش‌ها، بودجه‌ها، اهداف پس‌انداز، تراکنش‌های تکرارشونده،
 خانوارها، اعضای خانوار و دسته‌بندی‌های خانوار است. هر رکورد همان نام فیلدهای
 ستون‌های پایگاه‌داده را نگه می‌دارد. پشتیبان‌های نسخهٔ ۱ همچنان قابل بازیابی

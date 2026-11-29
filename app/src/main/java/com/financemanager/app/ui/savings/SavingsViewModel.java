@@ -19,7 +19,7 @@ public class SavingsViewModel extends ViewModel {
     public SavingsViewModel(@NonNull FinanceRepository repository, String currency) {
         this.repository = repository;
         this.currency = currency;
-        this.goals = repository.observeSavingsGoals();
+        this.goals = repository.observeSavingsGoals(currency);
     }
 
     public LiveData<List<SavingsGoal>> getGoals() {

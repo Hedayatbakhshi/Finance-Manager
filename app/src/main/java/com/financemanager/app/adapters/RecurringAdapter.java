@@ -17,6 +17,10 @@ import com.financemanager.app.ui.common.UiUtils;
 import com.financemanager.app.utils.DateUtils;
 import com.financemanager.app.utils.Money;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
 /** Recurring schedule row with an active switch. */
 public class RecurringAdapter extends ListAdapter<RecurringTransaction, RecurringAdapter.Holder> {
 
@@ -28,6 +32,7 @@ public class RecurringAdapter extends ListAdapter<RecurringTransaction, Recurrin
 
     private final Listener listener;
     private String currency;
+    private Map<Long, String> accountCurrencies = Collections.emptyMap();
 
     public RecurringAdapter(Listener listener, String currency) {
         super(DIFF);
@@ -41,6 +46,13 @@ public class RecurringAdapter extends ListAdapter<RecurringTransaction, Recurrin
             return;
         }
         this.currency = currency;
+        notifyDataSetChanged();
+    }
+
+    /** Amounts belong to their source account, which may not use the app default. */
+    public void setAccountCurrencies(Map<Long, String> accountCurrencies) {
+        this.accountCurrencies = accountCurrencies == null
+                ? Collections.emptyMap() : new HashMap<>(accountCurrencies);
         notifyDataSetChanged();
     }
 
@@ -93,7 +105,9 @@ public class RecurringAdapter extends ListAdapter<RecurringTransaction, Recurrin
                     : schedule + " · " + context.getString(R.string.recurring_paused);
             binding.subtitle.setText(subtitle);
 
-            String amount = Money.format(recurring.amountMinor, currency);
+            String accountCurrency = accountCurrencies.get(recurring.accountId);
+            String amount = Money.format(recurring.amountMinor,
+                    accountCurrency == null ? currency : accountCurrency);
             if (recurring.type == com.financemanager.app.models.TransactionType.INCOME) {
                 binding.amount.setText("+" + amount);
                 binding.amount.setTextColor(UiUtils.color(context, R.color.success));

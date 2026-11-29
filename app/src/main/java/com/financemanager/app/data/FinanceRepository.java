@@ -451,7 +451,16 @@ public class FinanceRepository {
     // ---------------------------------------------------------------------
 
     public LiveData<List<BudgetWithProgress>> observeBudgets(String currency) {
-        return database.budgetDao().observeAll(currency);
+        return database.budgetDao().observeAll();
+    }
+
+    /** One-time best effort for v1.1 budgets/goals that did not persist currency. */
+    public void assignLegacyCurrency(String currency) {
+        if (!com.financemanager.app.utils.Money.isValidCurrencyCode(currency)) return;
+        executor.execute(() -> database.runInTransaction(() -> {
+            database.budgetDao().assignLegacyCurrency(currency);
+            database.savingsGoalDao().assignLegacyCurrency(currency);
+        }));
     }
 
     public void loadBudget(long id, Callback<Budget> callback) {
@@ -465,6 +474,9 @@ public class FinanceRepository {
             }
             if (budget.amountMinor <= 0) {
                 throw new IllegalArgumentException("Budget amount must be greater than zero");
+            }
+            if (!com.financemanager.app.utils.Money.isValidCurrencyCode(budget.currency)) {
+                throw new IllegalArgumentException("Choose a valid currency");
             }
             if (budget.startDate > budget.endDate) {
                 throw new IllegalArgumentException("End date must be after the start date");
@@ -498,7 +510,7 @@ public class FinanceRepository {
     // Savings goals
     // ---------------------------------------------------------------------
 
-    public LiveData<List<SavingsGoal>> observeSavingsGoals() {
+    public LiveData<List<SavingsGoal>> observeSavingsGoals(String currency) {
         return database.savingsGoalDao().observeAll();
     }
 
@@ -513,6 +525,9 @@ public class FinanceRepository {
             }
             if (goal.targetMinor <= 0) {
                 throw new IllegalArgumentException("Target must be greater than zero");
+            }
+            if (!com.financemanager.app.utils.Money.isValidCurrencyCode(goal.currency)) {
+                throw new IllegalArgumentException("Choose a valid currency");
             }
             if (goal.currentMinor < 0) {
                 goal.currentMinor = 0;

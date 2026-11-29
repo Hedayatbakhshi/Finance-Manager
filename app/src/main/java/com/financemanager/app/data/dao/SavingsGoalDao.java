@@ -42,4 +42,7 @@ public interface SavingsGoalDao {
 
     @Query("SELECT COUNT(*) FROM savings_goals")
     int count();
+
+    @Query("UPDATE savings_goals SET currency = :currency WHERE currency = 'XXX'")
+    void assignLegacyCurrency(String currency);
 }

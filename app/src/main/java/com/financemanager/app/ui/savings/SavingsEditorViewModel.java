@@ -13,6 +13,7 @@ import com.financemanager.app.utils.Money;
 public class SavingsEditorViewModel extends ViewModel {
 
     private final FinanceRepository repository;
+    private final String defaultCurrency;
     private final MutableLiveData<SavingsGoal> loaded = new MutableLiveData<>();
     private final MutableLiveData<Boolean> deleted = new MutableLiveData<>();
 
@@ -22,8 +23,9 @@ public class SavingsEditorViewModel extends ViewModel {
     public String color = "#16A36A";
     public SavingsGoal editing;
 
-    public SavingsEditorViewModel(@NonNull FinanceRepository repository) {
+    public SavingsEditorViewModel(@NonNull FinanceRepository repository, String defaultCurrency) {
         this.repository = repository;
+        this.defaultCurrency = defaultCurrency;
     }
 
     public LiveData<SavingsGoal> getLoaded() {
@@ -70,6 +72,7 @@ public class SavingsEditorViewModel extends ViewModel {
         SavingsGoal goal = editing != null ? editing : new SavingsGoal();
         goal.name = name == null ? "" : name.trim();
         goal.targetMinor = target;
+        if (editing == null) goal.currency = defaultCurrency;
         goal.currentMinor = current == null ? 0 : Math.max(0, current);
         goal.targetDate = targetDate;
         goal.description = description == null ? "" : description.trim();

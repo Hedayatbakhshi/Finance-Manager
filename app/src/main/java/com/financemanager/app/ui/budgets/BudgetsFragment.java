@@ -83,15 +83,16 @@ public class BudgetsFragment extends Fragment {
         long spent = 0;
         long todayStart = DateUtils.todayStart();
         long todayEnd = DateUtils.endOfDay(LocalDate.now());
+        String currency = viewModel.getCurrency();
         int activeCount = 0;
         for (BudgetWithProgress item : budgets) {
-            if (item.budget.startDate <= todayEnd && item.budget.endDate >= todayStart) {
+            if (currency.equalsIgnoreCase(item.budget.currency)
+                    && item.budget.startDate <= todayEnd && item.budget.endDate >= todayStart) {
                 total += item.availableMinor();
                 spent += item.spentMinor;
                 activeCount++;
             }
         }
-        String currency = viewModel.getCurrency();
         binding.summaryTotal.setText(Money.format(total, currency));
         int percent = Money.percent(spent, total);
         binding.summaryPercent.setText(getString(R.string.percent_used_short, percent));

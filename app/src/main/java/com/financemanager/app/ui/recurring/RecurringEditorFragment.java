@@ -244,8 +244,20 @@ public class RecurringEditorFragment extends Fragment {
         renderCategory();
         renderAccount(binding.accountField, viewModel.selectedAccountId);
         renderAccount(binding.toAccountField, viewModel.selectedToAccountId);
+        Account account = findAccount(viewModel.selectedAccountId);
+        binding.currencySymbol.setText(Money.symbol(account == null
+                ? ((FinanceManagerApp) requireActivity().getApplication())
+                .container().settings().getCurrency()
+                : account.currency));
         binding.nextDateField.fieldValue.setText(DateUtils.formatDay(viewModel.nextDate));
         binding.nextDateField.fieldIconContainer.setVisibility(View.GONE);
+    }
+
+    private Account findAccount(long accountId) {
+        for (Account account : accounts) {
+            if (account.id == accountId) return account;
+        }
+        return null;
     }
 
     private void renderCategory() {
@@ -270,18 +282,12 @@ public class RecurringEditorFragment extends Fragment {
 
     private void renderAccount(com.financemanager.app.databinding.ViewPickerFieldBinding field,
                                long accountId) {
-        Account account = null;
-        for (Account item : accounts) {
-            if (item.id == accountId) {
-                account = item;
-                break;
-            }
-        }
+        Account account = findAccount(accountId);
         if (account == null) {
             field.fieldValue.setText(R.string.none);
             field.fieldIconContainer.setVisibility(View.GONE);
         } else {
-            field.fieldValue.setText(account.name);
+            field.fieldValue.setText(account.name + " · " + account.currency);
             field.fieldIconContainer.setVisibility(View.VISIBLE);
             field.fieldIcon.setImageResource(Icons.res(account.icon));
             UiUtils.tintCircle(field.fieldIconContainer, field.fieldIcon, account.color);

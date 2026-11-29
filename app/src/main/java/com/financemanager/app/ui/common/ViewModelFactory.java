@@ -81,7 +81,7 @@ public class ViewModelFactory implements ViewModelProvider.Factory {
             return (T) new BudgetsViewModel(container.repository(), currency);
         }
         if (modelClass.isAssignableFrom(BudgetEditorViewModel.class)) {
-            return (T) new BudgetEditorViewModel(container.repository());
+            return (T) new BudgetEditorViewModel(container.repository(), currency);
         }
         if (modelClass.isAssignableFrom(CategoriesViewModel.class)) {
             return (T) new CategoriesViewModel(container.repository());
@@ -93,7 +93,7 @@ public class ViewModelFactory implements ViewModelProvider.Factory {
             return (T) new SavingsViewModel(container.repository(), currency);
         }
         if (modelClass.isAssignableFrom(SavingsEditorViewModel.class)) {
-            return (T) new SavingsEditorViewModel(container.repository());
+            return (T) new SavingsEditorViewModel(container.repository(), currency);
         }
         if (modelClass.isAssignableFrom(RecurringViewModel.class)) {
             return (T) new RecurringViewModel(container.repository(), currency);

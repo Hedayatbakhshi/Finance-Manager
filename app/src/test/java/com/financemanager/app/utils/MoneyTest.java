@@ -72,6 +72,12 @@ public class MoneyTest {
     }
 
     @Test
+    public void missingCurrencyDoesNotPretendToBeDollars() {
+        assertEquals("\u00A4 12.50", Money.format(1250, null));
+        assertEquals("\u00A4 ", Money.symbol(""));
+    }
+
+    @Test
     public void formatsCompactlyForCharts() {
         assertEquals("$1.2k", Money.formatCompact(120_000, "USD"));
         assertEquals("$3.4M", Money.formatCompact(340_000_000, "USD"));

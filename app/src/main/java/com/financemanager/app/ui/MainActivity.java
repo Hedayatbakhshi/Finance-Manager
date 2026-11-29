@@ -11,6 +11,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -114,7 +115,8 @@ public class MainActivity extends AppCompatActivity {
         binding.navHostContainer.setListener(new SwipeNavigationLayout.Listener() {
             @Override
             public boolean canSwipe() {
-                if (navController == null || binding.getRoot().getVisibility() != View.VISIBLE
+                if (!container.settings().isSwipeNavigationEnabled()
+                        || navController == null || binding.getRoot().getVisibility() != View.VISIBLE
                         || binding.bottomNavDock.getVisibility() != View.VISIBLE) {
                     return false;
                 }
@@ -279,6 +281,25 @@ public class MainActivity extends AppCompatActivity {
         if (navController != null) {
             navController.popBackStack(navController.getGraph().getStartDestinationId(), false);
         }
+    }
+
+    /** Rebuild currency-dependent screen models after the default currency changes. */
+    public void refreshAfterCurrencyChange() {
+        NavHostFragment host = (NavHostFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.nav_host_fragment);
+        if (host != null) {
+            for (Fragment fragment : host.getChildFragmentManager().getFragments()) {
+                clearFragmentModels(fragment);
+            }
+        }
+        recreate();
+    }
+
+    private void clearFragmentModels(Fragment fragment) {
+        for (Fragment child : fragment.getChildFragmentManager().getFragments()) {
+            clearFragmentModels(child);
+        }
+        fragment.getViewModelStore().clear();
     }
 
     @Override

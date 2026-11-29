@@ -146,7 +146,8 @@ public class DashboardViewModel extends ViewModel {
         long total = 0;
         long spent = 0;
         for (BudgetWithProgress item : budgets) {
-            if (item.budget.startDate <= todayEnd && item.budget.endDate >= todayStart) {
+            if (currency.equalsIgnoreCase(item.budget.currency)
+                    && item.budget.startDate <= todayEnd && item.budget.endDate >= todayStart) {
                 active.add(item);
                 total += item.availableMinor();
                 spent += item.spentMinor;

@@ -37,6 +37,7 @@ public class AppContainer {
         sessionManager = new SessionManager();
         notificationHelper = new NotificationHelper(appContext);
         repository = new FinanceRepository(database, appContext);
+        repository.assignLegacyCurrency(settings.getCurrency());
         backupManager = new BackupManager(appContext, database);
         csvExporter = new CsvExporter(appContext, database);
         csvImporter = new CsvImporter(appContext, database);

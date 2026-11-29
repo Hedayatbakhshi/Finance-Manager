@@ -42,6 +42,8 @@ public class SwipeNavigationLayout extends FrameLayout {
     private boolean tracking;
     private float downX;
     private float downY;
+    private float downRawX;
+    private float downRawY;
     private long downTime;
 
     public SwipeNavigationLayout(@NonNull Context context, @Nullable AttributeSet attrs) {
@@ -68,8 +70,13 @@ public class SwipeNavigationLayout extends FrameLayout {
                 velocityTracker.addMovement(event);
                 downX = event.getX();
                 downY = event.getY();
+                downRawX = event.getRawX();
+                downRawY = event.getRawY();
                 downTime = event.getEventTime();
-                tracking = true;
+                // Decide based on the view where the gesture began. Checking the UP
+                // location makes a swipe appear blocked or allowed unpredictably as
+                // the finger crosses between children.
+                tracking = !blocksSwipe(downRawX, downRawY);
             } else if (tracking) {
                 velocityTracker.addMovement(event);
                 if (action == MotionEvent.ACTION_UP) {
@@ -80,14 +87,21 @@ public class SwipeNavigationLayout extends FrameLayout {
                     long elapsed = event.getEventTime() - downTime;
                     boolean horizontal = Math.abs(dx) > minDistance
                             && Math.abs(dx) > Math.abs(dy) * 1.5f;
-                    if (horizontal && elapsed > 0 && Math.abs(vx) > minVelocity
-                            && !blocksSwipe(event.getRawX(), event.getRawY())) {
+                    boolean deliberateDrag = Math.abs(dx) >= touchSlop * 6;
+                    boolean quickFling = Math.abs(vx) >= minVelocity;
+                    if (horizontal && elapsed > 0 && (deliberateDrag || quickFling)) {
                         fire = true;
                         next = dx < 0;
                     }
                     tracking = false;
                 } else if (action == MotionEvent.ACTION_CANCEL) {
                     tracking = false;
+                } else if (action == MotionEvent.ACTION_MOVE) {
+                    float dx = event.getX() - downX;
+                    float dy = event.getY() - downY;
+                    if (Math.abs(dy) > touchSlop && Math.abs(dy) > Math.abs(dx)) {
+                        tracking = false;
+                    }
                 }
             }
         } else {
@@ -113,7 +127,7 @@ public class SwipeNavigationLayout extends FrameLayout {
                 continue;
             }
             int[] location = new int[2];
-            child.getLocationInWindow(location);
+            child.getLocationOnScreen(location);
             if (rawX < location[0] || rawX > location[0] + child.getWidth()
                     || rawY < location[1] || rawY > location[1] + child.getHeight()) {
                 continue;

@@ -403,6 +403,8 @@
     <string name="biometric_not_available">Biometric authentication is not available on this device.</string>
     <string name="biometric_not_enrolled">Set up a fingerprint or face unlock in your device settings first.</string>
     <string name="hide_balance_summary">Mask amounts on the dashboard until you tap to reveal</string>
+    <string name="swipe_navigation">Swipe between pages</string>
+    <string name="swipe_navigation_summary">Drag left or right on a main page to switch tabs</string>
     <string name="auto_lock">Auto lock</string>
     <string name="auto_lock_summary">Lock the app after being in the background</string>
     <string name="auto_lock_immediately">Immediately</string>
@@ -570,6 +572,17 @@
     <string name="duplicate_transaction">Duplicate transaction</string>
     <string name="duplicate_transaction_title">Save a copy?</string>
     <string name="duplicate_transaction_message">A new transaction with the same details will be saved. The original stays unchanged.</string>
+    <string name="use_template">Use a template</string>
+    <string name="save_template">Save as template</string>
+    <string name="template_name">Template name</string>
+    <string name="templates_empty">You have no transaction templates yet.</string>
+    <string name="template_transfer_unavailable">Transfer transactions cannot be saved as templates.</string>
+    <string name="template_name_required">Enter a template name.</string>
+    <string name="template_saved">Template saved</string>
+    <string name="template_deleted">Template deleted</string>
+    <string name="template_limit">You can save up to 20 templates.</string>
+    <string name="delete_template_title">Delete template?</string>
+    <string name="delete_template_message">Delete “%1$s”? This does not affect saved transactions.</string>
     <string name="budget_saved">Budget saved</string>
     <string name="goal_saved">Savings goal saved</string>
     <string name="recurring_saved">Recurring transaction saved</string>

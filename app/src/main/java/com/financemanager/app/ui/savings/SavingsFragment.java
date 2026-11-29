@@ -87,7 +87,9 @@ public class SavingsFragment extends Fragment {
         adapter.submitList(goals);
         long saved = 0;
         for (SavingsGoal goal : goals) {
-            saved += goal.currentMinor;
+            if (viewModel.getCurrency().equalsIgnoreCase(goal.currency)) {
+                saved += goal.currentMinor;
+            }
         }
         binding.totalSaved.setText(Money.format(saved, viewModel.getCurrency()));
         binding.goalCount.setText(String.valueOf(goals.size()));
@@ -107,10 +109,12 @@ public class SavingsFragment extends Fragment {
 
         String title = getString(add ? R.string.add_money : R.string.withdraw_money)
                 + " · " + goal.name;
+        String currency = goal.currency == null || goal.currency.equals("XXX")
+                ? viewModel.getCurrency() : goal.currency;
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(title)
                 .setMessage(getString(R.string.goal_withdraw_hint,
-                        Money.format(goal.currentMinor, viewModel.getCurrency())))
+                        Money.format(goal.currentMinor, currency)))
                 .setView(container)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(add ? R.string.add : R.string.withdraw_money,

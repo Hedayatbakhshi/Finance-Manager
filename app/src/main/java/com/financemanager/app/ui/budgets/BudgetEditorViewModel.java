@@ -19,6 +19,7 @@ import java.util.List;
 public class BudgetEditorViewModel extends ViewModel {
 
     private final FinanceRepository repository;
+    private final String defaultCurrency;
     private final LiveData<List<Category>> categories;
     private final MutableLiveData<Budget> loaded = new MutableLiveData<>();
     private final MutableLiveData<Boolean> deleted = new MutableLiveData<>();
@@ -30,8 +31,9 @@ public class BudgetEditorViewModel extends ViewModel {
     public boolean rollover;
     public Budget editing;
 
-    public BudgetEditorViewModel(@NonNull FinanceRepository repository) {
+    public BudgetEditorViewModel(@NonNull FinanceRepository repository, String defaultCurrency) {
         this.repository = repository;
+        this.defaultCurrency = defaultCurrency;
         categories = repository.observeCategories(TransactionType.EXPENSE);
         LocalDate today = LocalDate.now();
         startDate = DateUtils.startOfMonth(today);
@@ -85,6 +87,7 @@ public class BudgetEditorViewModel extends ViewModel {
         Budget budget = editing != null ? editing : new Budget();
         budget.name = name == null ? "" : name.trim();
         budget.amountMinor = amount;
+        if (editing == null) budget.currency = defaultCurrency;
         budget.categoryId = selectedCategoryId;
         budget.startDate = startDate;
         budget.endDate = endDate;

@@ -32,6 +32,7 @@ import com.financemanager.app.security.SettingsRepository;
 import com.financemanager.app.ui.common.CurrencyPicker;
 import com.financemanager.app.ui.common.LanguagePicker;
 import com.financemanager.app.ui.common.UiUtils;
+import com.financemanager.app.ui.MainActivity;
 import com.financemanager.app.utils.LanguageHelper;
 import com.financemanager.app.utils.ProfileImageHelper;
 import com.financemanager.app.utils.ThemeHelper;
@@ -90,6 +91,8 @@ public class SettingsFragment extends Fragment {
 
         binding.hideBalanceRow.getRoot().setOnClickListener(v ->
                 binding.hideBalanceRow.switchWidget.performClick());
+        binding.swipeNavigationRow.getRoot().setOnClickListener(v ->
+                binding.swipeNavigationRow.switchWidget.performClick());
         binding.appLockRow.getRoot().setOnClickListener(v ->
                 binding.appLockRow.switchWidget.performClick());
         binding.biometricRow.getRoot().setOnClickListener(v -> {
@@ -148,6 +151,10 @@ public class SettingsFragment extends Fragment {
                 R.string.hide_balance_summary, settings.isHideBalance(), (button, checked) -> {
                     settings.setHideBalance(checked);
                 });
+
+        switchRow(binding.swipeNavigationRow, R.string.swipe_navigation,
+                R.string.swipe_navigation_summary, settings.isSwipeNavigationEnabled(),
+                (button, checked) -> settings.setSwipeNavigationEnabled(checked));
 
         switchRow(binding.appLockRow, R.string.app_lock, R.string.app_lock_summary,
                 settings.hasPin(), (button, checked) -> {
@@ -383,7 +390,7 @@ public class SettingsFragment extends Fragment {
         CurrencyPicker.show(requireContext(), settings.getCurrency(), code -> {
             settings.setCurrency(code);
             render();
-            requireActivity().recreate();
+            ((MainActivity) requireActivity()).refreshAfterCurrencyChange();
         });
     }
 

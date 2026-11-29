@@ -26,6 +26,11 @@ public class SavingsGoal {
     @ColumnInfo(name = "current_minor")
     public long currentMinor;
 
+    /** Currency of the target and saved amounts, fixed when the goal is created. */
+    @NonNull
+    @ColumnInfo(name = "currency", defaultValue = "'XXX'")
+    public String currency = "XXX";
+
     /** Local midnight timestamp, 0 when no deadline is set. */
     @ColumnInfo(name = "target_date")
     public long targetDate;

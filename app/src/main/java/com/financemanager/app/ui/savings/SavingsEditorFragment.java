@@ -60,9 +60,8 @@ public class SavingsEditorFragment extends Fragment {
                 ? R.string.edit_goal : R.string.new_goal);
         binding.toolbar.setNavigationOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigateUp());
-        binding.currencySymbol.setText(Money.symbol(
-                ((FinanceManagerApp) requireActivity().getApplication())
-                        .container().settings().getCurrency()));
+        renderCurrency(((FinanceManagerApp) requireActivity().getApplication())
+                .container().settings().getCurrency());
 
         binding.iconList.setLayoutManager(new LinearLayoutManager(requireContext(),
                 LinearLayoutManager.HORIZONTAL, false));
@@ -94,6 +93,7 @@ public class SavingsEditorFragment extends Fragment {
             binding.nameInput.setText(goal.name);
             binding.targetInput.setText(Money.toInput(goal.targetMinor));
             binding.savedInput.setText(Money.toInput(goal.currentMinor));
+            renderCurrency(goal.currency);
             binding.descriptionInput.setText(goal.description);
             iconAdapter.setSelected(goal.icon, goal.color);
             colorAdapter.setSelected(goal.color);
@@ -122,6 +122,10 @@ public class SavingsEditorFragment extends Fragment {
             binding.targetDateField.fieldValue.setText(R.string.pick_date);
         }
         binding.targetDateField.fieldIconContainer.setVisibility(View.GONE);
+    }
+
+    private void renderCurrency(String currency) {
+        binding.currencySymbol.setText(Money.symbol(currency));
     }
 
     private void pickDate() {

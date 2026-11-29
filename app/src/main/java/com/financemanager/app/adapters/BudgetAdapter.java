@@ -48,6 +48,7 @@ public class BudgetAdapter extends ListAdapter<BudgetWithProgress, BudgetAdapter
                     return oldItem.budget.id == newItem.budget.id
                             && oldItem.budget.name.equals(newItem.budget.name)
                             && oldItem.budget.amountMinor == newItem.budget.amountMinor
+                            && oldItem.budget.currency.equals(newItem.budget.currency)
                             && oldItem.budget.startDate == newItem.budget.startDate
                             && oldItem.budget.endDate == newItem.budget.endDate
                             && oldItem.budget.rollover == newItem.budget.rollover
@@ -79,16 +80,18 @@ public class BudgetAdapter extends ListAdapter<BudgetWithProgress, BudgetAdapter
 
         void bind(BudgetWithProgress item) {
             android.content.Context context = binding.getRoot().getContext();
+            String itemCurrency = item.budget.currency == null || item.budget.currency.equals("XXX")
+                    ? currency : item.budget.currency;
             binding.name.setText(item.budget.name);
             binding.period.setText(DateUtils.formatShortDay(item.budget.startDate) + " – "
                     + DateUtils.formatShortDay(item.budget.endDate));
             long available = item.availableMinor();
-            binding.spent.setText(Money.format(item.spentMinor, currency));
-            binding.total.setText("/ " + Money.format(available, currency));
+            binding.spent.setText(Money.format(item.spentMinor, itemCurrency));
+            binding.total.setText("/ " + Money.format(available, itemCurrency));
             binding.rolloverNote.setVisibility(item.carryoverMinor > 0 ? View.VISIBLE : View.GONE);
             if (item.carryoverMinor > 0) {
                 binding.rolloverNote.setText(context.getString(R.string.budget_rollover_note,
-                        Money.format(item.carryoverMinor, currency)));
+                        Money.format(item.carryoverMinor, itemCurrency)));
             }
 
             int percent = Money.rawPercent(item.spentMinor, available);
@@ -124,11 +127,11 @@ public class BudgetAdapter extends ListAdapter<BudgetWithProgress, BudgetAdapter
             long remaining = available - item.spentMinor;
             if (remaining >= 0) {
                 binding.remaining.setText(context.getString(R.string.remaining_amount,
-                        Money.format(remaining, currency)));
+                        Money.format(remaining, itemCurrency)));
                 binding.remaining.setTextColor(UiUtils.color(context, R.color.text_secondary));
             } else {
                 binding.remaining.setText(context.getString(R.string.budget_over_amount,
-                        Money.format(-remaining, currency)));
+                        Money.format(-remaining, itemCurrency)));
                 binding.remaining.setTextColor(UiUtils.color(context, R.color.expense));
             }
 
