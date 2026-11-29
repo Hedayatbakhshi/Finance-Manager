@@ -9,19 +9,12 @@ import androidx.annotation.Nullable;
 import androidx.security.crypto.EncryptedSharedPreferences;
 import androidx.security.crypto.MasterKey;
 
-import com.financemanager.app.models.TransactionTemplate;
-import com.financemanager.app.models.TransactionType;
 import com.financemanager.app.utils.Money;
-
-import org.json.JSONArray;
-import org.json.JSONObject;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Locale;
-import java.util.ArrayList;
-import java.util.List;
 
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
@@ -46,7 +39,6 @@ public class SettingsRepository {
     private static final String KEY_THEME = "theme_mode";
     private static final String KEY_ACCENT = "accent_palette";
     private static final String KEY_HIDE_BALANCE = "hide_balance";
-    private static final String KEY_TRANSACTION_TEMPLATES = "transaction_templates";
     private static final String KEY_SWIPE_NAVIGATION = "swipe_navigation";
     private static final String KEY_BLOCK_SCREENSHOTS = "block_screenshots";
     private static final String KEY_LAST_BACKUP = "last_backup_at";
@@ -179,92 +171,6 @@ public class SettingsRepository {
 
     public void setSwipeNavigationEnabled(boolean enabled) {
         prefs.edit().putBoolean(KEY_SWIPE_NAVIGATION, enabled).apply();
-    }
-
-    /** Returns saved transaction templates, skipping malformed preference entries. */
-    public List<TransactionTemplate> getTransactionTemplates() {
-        List<TransactionTemplate> result = new ArrayList<>();
-        JSONArray stored;
-        try {
-            stored = new JSONArray(prefs.getString(KEY_TRANSACTION_TEMPLATES, "[]"));
-            for (int i = 0; i < stored.length(); i++) {
-                JSONObject item = stored.optJSONObject(i);
-                if (item == null) continue;
-                TransactionType type = TransactionType.fromKey(item.optString("type"));
-                String name = item.optString("name", "").trim();
-                String title = item.optString("title", "").trim();
-                long amount = item.optLong("amount_minor", 0);
-                long accountId = item.optLong("account_id", -1);
-                long categoryId = item.optLong("category_id", -1);
-                if (name.isEmpty() || title.isEmpty() || amount <= 0 || accountId <= 0
-                        || type == TransactionType.TRANSFER) continue;
-                result.add(new TransactionTemplate(name, title, amount, type, categoryId,
-                        accountId, item.optString("description", ""),
-                        item.optString("notes", "")));
-            }
-        } catch (Exception ignored) {
-            // A malformed local preference should not prevent transaction entry.
-        }
-        return result;
-    }
-
-    /** Saves or replaces a template with the same case-insensitive name. */
-    public boolean saveTransactionTemplate(TransactionTemplate template) {
-        if (template == null || template.name == null || template.name.trim().isEmpty()
-                || template.title == null || template.title.trim().isEmpty()
-                || template.amountMinor <= 0 || template.accountId <= 0
-                || template.type == TransactionType.TRANSFER) return false;
-        List<TransactionTemplate> templates = getTransactionTemplates();
-        for (int i = templates.size() - 1; i >= 0; i--) {
-            if (templates.get(i).name.equalsIgnoreCase(template.name.trim())) {
-                templates.remove(i);
-            }
-        }
-        if (templates.size() >= 20) return false;
-        templates.add(template);
-        JSONArray stored = new JSONArray();
-        try {
-            for (TransactionTemplate item : templates) {
-                JSONObject json = new JSONObject();
-                json.put("name", item.name);
-                json.put("title", item.title);
-                json.put("amount_minor", item.amountMinor);
-                json.put("type", item.type.name());
-                json.put("category_id", item.categoryId);
-                json.put("account_id", item.accountId);
-                json.put("description", item.description);
-                json.put("notes", item.notes);
-                stored.put(json);
-            }
-            prefs.edit().putString(KEY_TRANSACTION_TEMPLATES, stored.toString()).apply();
-            return true;
-        } catch (Exception ignored) {
-            return false;
-        }
-    }
-
-    public void deleteTransactionTemplate(String name) {
-        if (name == null) return;
-        List<TransactionTemplate> templates = getTransactionTemplates();
-        templates.removeIf(template -> template.name.equals(name));
-        JSONArray stored = new JSONArray();
-        try {
-            for (TransactionTemplate item : templates) {
-                JSONObject json = new JSONObject();
-                json.put("name", item.name);
-                json.put("title", item.title);
-                json.put("amount_minor", item.amountMinor);
-                json.put("type", item.type.name());
-                json.put("category_id", item.categoryId);
-                json.put("account_id", item.accountId);
-                json.put("description", item.description);
-                json.put("notes", item.notes);
-                stored.put(json);
-            }
-            prefs.edit().putString(KEY_TRANSACTION_TEMPLATES, stored.toString()).apply();
-        } catch (Exception ignored) {
-            // Keep the previous list if serialization fails.
-        }
     }
 
     public boolean isBlockScreenshots() {

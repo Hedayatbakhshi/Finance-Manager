@@ -222,22 +222,6 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/use_template"
-                style="@style/Widget.Finance.Button.Outlined"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="@string/use_template" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/save_template"
-                style="@style/Widget.Finance.Button.Outlined"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/save_template" />
-
-            <com.google.android.material.button.MaterialButton
                 android:id="@+id/save"
                 style="@style/Widget.Finance.Button"
                 android:layout_width="match_parent"

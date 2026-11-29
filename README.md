@@ -111,8 +111,6 @@ Planned work and researched feature candidates are tracked in
   empty/loading states, a weekly/monthly chart toggle and quick actions.
 - **Transactions** — income, expense and transfer entries; search; filters by
   type, category, account and date range; edit, duplicate and delete with undo.
-  Save reusable income or expense templates and apply them to a new entry; a
-  template only prefills the editor and never creates a transaction by itself.
   A transfer is one row
   moving money between two accounts, never counted as income or expense.
 - **Accounts** — cash, bank, savings, credit and wallet accounts, each with its
@@ -362,8 +360,6 @@ expenses; all are written through the Storage Access Framework.
   cannot attach one. Receipts are stored only on the device and are not backed
   up, encrypted or otherwise. Backups made before version 2 contain no household
   profiles.
-- Transaction templates are stored in local app preferences and are not included
-  in JSON backups.
 - Budget rollover uses one adjacent predecessor only: the previous budget for
   the same category must end exactly the day before the current one starts, and
   its own rolled-over amount is not compounded.

@@ -5,10 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.EditorInfo;
-import android.widget.EditText;
-import android.widget.ListView;
-import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -25,7 +21,6 @@ import com.financemanager.app.data.entity.Category;
 import com.financemanager.app.data.entity.TransactionEntity;
 import com.financemanager.app.databinding.FragmentTransactionEditorBinding;
 import com.financemanager.app.models.TransactionType;
-import com.financemanager.app.models.TransactionTemplate;
 import com.financemanager.app.security.SettingsRepository;
 import com.financemanager.app.ui.common.Labels;
 import com.financemanager.app.ui.common.PickerBottomSheet;
@@ -117,8 +112,6 @@ public class TransactionEditorFragment extends Fragment {
         });
 
         binding.save.setOnClickListener(v -> save());
-        binding.useTemplate.setOnClickListener(v -> showTemplates());
-        binding.saveTemplate.setOnClickListener(v -> promptSaveTemplate());
         binding.duplicate.setOnClickListener(v -> confirmDuplicate());
         binding.delete.setOnClickListener(v -> confirmDelete());
         updateTypeUi();
@@ -390,117 +383,6 @@ public class TransactionEditorFragment extends Fragment {
         if (validateInputs()) {
             persist(false);
         }
-    }
-
-    private void showTemplates() {
-        List<TransactionTemplate> templates = settings.getTransactionTemplates();
-        if (templates.isEmpty()) {
-            UiUtils.snackbar(binding.getRoot(), getString(R.string.templates_empty));
-            return;
-        }
-        List<String> names = new ArrayList<>();
-        for (TransactionTemplate template : templates) names.add(template.name);
-        ListView list = new ListView(requireContext());
-        list.setAdapter(new ArrayAdapter<>(requireContext(),
-                android.R.layout.simple_list_item_1, names));
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.use_template)
-                .setView(list)
-                .setNegativeButton(R.string.cancel, null);
-        androidx.appcompat.app.AlertDialog dialog = builder.create();
-        list.setOnItemClickListener((parent, itemView, position, id) -> {
-            TransactionTemplate selected = templates.get(position);
-            dialog.dismiss();
-            applyTemplate(selected);
-        });
-        list.setOnItemLongClickListener((parent, itemView, position, id) -> {
-            TransactionTemplate selected = templates.get(position);
-            dialog.dismiss();
-            new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.delete_template_title)
-                    .setMessage(getString(R.string.delete_template_message, selected.name))
-                    .setNegativeButton(R.string.cancel, null)
-                    .setPositiveButton(R.string.delete, (confirm, which) -> {
-                        settings.deleteTransactionTemplate(selected.name);
-                        if (binding != null) {
-                            UiUtils.snackbar(binding.getRoot(),
-                                    getString(R.string.template_deleted));
-                        }
-                    })
-                    .show();
-            return true;
-        });
-        dialog.show();
-    }
-
-    private void applyTemplate(TransactionTemplate template) {
-        if (template.type == TransactionType.INCOME) {
-            binding.typeGroup.check(R.id.type_income);
-        } else {
-            binding.typeGroup.check(R.id.type_expense);
-        }
-        viewModel.setType(template.type);
-        viewModel.selectedAccountId = template.accountId;
-        viewModel.selectedCategoryId = template.categoryId;
-        binding.titleInput.setText(template.title);
-        binding.amountInput.setText(Money.toInput(template.amountMinor));
-        binding.descriptionInput.setText(template.description);
-        binding.notesInput.setText(template.notes);
-        updateTypeUi();
-        renderCategoryField();
-        renderAccountField();
-        renderCurrency();
-    }
-
-    private void promptSaveTemplate() {
-        if (!validateInputs()) return;
-        if (viewModel.type == TransactionType.TRANSFER) {
-            UiUtils.snackbar(binding.getRoot(), getString(R.string.template_transfer_unavailable));
-            return;
-        }
-        EditText nameInput = new EditText(requireContext());
-        nameInput.setSingleLine(true);
-        nameInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT
-                | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        nameInput.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        nameInput.setHint(R.string.template_name);
-        String currentTitle = binding.titleInput.getText() == null ? ""
-                : binding.titleInput.getText().toString().trim();
-        nameInput.setText(currentTitle);
-        nameInput.setSelection(nameInput.getText().length());
-        int pad = (int) (20 * getResources().getDisplayMetrics().density);
-        nameInput.setPadding(pad, pad, pad, pad);
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.save_template)
-                .setView(nameInput)
-                .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.save, (dialog, which) -> {
-                    String title = binding.titleInput.getText() == null ? ""
-                            : binding.titleInput.getText().toString().trim();
-                    String amountText = binding.amountInput.getText() == null ? ""
-                            : binding.amountInput.getText().toString();
-                    Long amount = Money.parsePositive(amountText);
-                    String description = binding.descriptionInput.getText() == null ? ""
-                            : binding.descriptionInput.getText().toString().trim();
-                    String notes = binding.notesInput.getText() == null ? ""
-                            : binding.notesInput.getText().toString().trim();
-                    String templateName = nameInput.getText().toString().trim();
-                    if (templateName.isEmpty()) {
-                        UiUtils.snackbar(binding.getRoot(),
-                                getString(R.string.template_name_required));
-                        return;
-                    }
-                    TransactionTemplate template = new TransactionTemplate(
-                            templateName, title, amount == null ? 0 : amount,
-                            viewModel.type, viewModel.selectedCategoryId,
-                            viewModel.selectedAccountId, description, notes);
-                    if (settings.saveTransactionTemplate(template)) {
-                        UiUtils.snackbar(binding.getRoot(), getString(R.string.template_saved));
-                    } else {
-                        UiUtils.snackbar(binding.getRoot(), getString(R.string.template_limit));
-                    }
-                })
-                .show();
     }
 
     private void confirmDuplicate() {
